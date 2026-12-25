@@ -372,3 +372,4 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
   .duo-case .stage-head { flex-wrap: wrap; }
   .duo-case .stage-count { white-space: nowrap; }
 }
+.viewer-stage .stage { display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; rotate: none; cursor: auto; }

@@ -9,10 +9,11 @@
     method: 'The method overview as a diagram that runs as a loop',
   };
   const PAGES = {ask: 'motion-ask-ink'};   // a part whose page is not motion-<key>
+  const FRAME_KEY = '?v=21';   // changes with the pages in the frames
   const frames = new Map();
   function address(key, form) {
     const page = PAGES[key] || `motion-${key}`;
-    return `${page}.html` + '#embed' + (form ? `=${form}` : '');
+    return `${page}.html` + (FILE ? '' : FRAME_KEY) + '#embed' + (form ? `=${form}` : '');
   }
   function fit(box) {
     const frame = box.querySelector('iframe');

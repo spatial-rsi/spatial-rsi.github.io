@@ -294,3 +294,12 @@
 @media print {
   .mrp-toggle { display: none; }
 }
+/* ---------- the case picker shows every case: one row where they fit, two where they do not; a phone keeps the row that scrolls ---------- */
+@container mrp (min-width: 601px) {
+  .mrp-chips { flex-wrap: wrap; overflow-x: visible; }
+  .mrp-chip { padding: 0 13px; }
+}
+/* ---------- a step of the rail is never narrower than its name ---------- */
+@container mrp (min-width: 961px) {
+  .mrp-rail { grid-auto-columns: minmax(max-content, 1fr); }
+}
