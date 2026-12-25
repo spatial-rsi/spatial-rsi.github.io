@@ -278,10 +278,10 @@
     const show = el('div', block), wrap = el('div', 'stage-wrap'), card = el('article', 'stage'), rail = el('div', 'stage-rail');
     wrap.append(el('i', 'stage-back'), card);
     show.append(wrap, rail);
-    let at = 0, timer = 0, held = false;
+    let at = 0, timer = 0, held = false, away = false;
     function arm() {
       window.clearTimeout(timer);
-      if (still.matches || held || document.hidden) return;
+      if (still.matches || held || away || document.hidden) return;
       timer = window.setTimeout(() => { paint(at + 1); arm(); }, HOLD);
     }
     function paint(index) {
@@ -315,6 +315,8 @@
     show.addEventListener('pointerleave', () => { held = false; show.classList.remove('is-held'); arm(); });
     document.addEventListener('visibilitychange', arm);
     inner.append(show);
+    /* Off the screen the cases stop taking turns: where the hero is one column, a new case changes its height. */
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { away = !entries[entries.length - 1].isIntersecting; arm(); }).observe(show);
     paint(0);
     arm();
   }

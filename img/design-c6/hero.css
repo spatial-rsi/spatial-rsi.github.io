@@ -355,3 +355,15 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
   .hero[data-hero="duo"] .pills { gap: 8px; }
   .hero[data-hero="duo"] .pill { gap: 7px; padding: 0 13px 0 11px; font-size: 14.5px; }
 }
+@media (min-width: 1268px) {
+  .wrap { width: min(1140px, calc(100% - 128px)); }
+  .hero[data-hero="duo"] { --sw: .8; }
+  .show--duo { --bleed: 24px; }
+  .title-name { font-size: 140px; }
+  .title-sub { font-size: 40px; }
+  .hero-lead { font-size: 17.5px; }
+  .authors { font-size: 17.5px; }
+}
+@media (max-width: 720px) {
+  .hero[data-hero="duo"] { padding-top: 100px; }
+}
