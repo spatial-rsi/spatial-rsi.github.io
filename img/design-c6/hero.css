@@ -367,3 +367,8 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
 @media (max-width: 720px) {
   .hero[data-hero="duo"] { padding-top: 100px; }
 }
+@media (max-width: 1159px) {
+  .show--duo { grid-template-columns: minmax(0, 1fr); }
+  .duo-case .stage-head { flex-wrap: wrap; }
+  .duo-case .stage-count { white-space: nowrap; }
+}

@@ -315,9 +315,24 @@
     show.addEventListener('pointerleave', () => { held = false; show.classList.remove('is-held'); arm(); });
     document.addEventListener('visibilitychange', arm);
     inner.append(show);
-    /* Off the screen the cases stop taking turns: where the hero is one column, a new case changes its height. */
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { away = !entries[entries.length - 1].isIntersecting; arm(); }).observe(show);
+    /* Where the block stands in the flow of the page (the hero in one column), it keeps the height of its tallest
+       case, so that a new case moves nothing below it. Off the screen the cases stop taking turns. */
+    let span = -1;
+    function level() {
+      span = show.offsetWidth;
+      show.style.minHeight = '';
+      if (window.getComputedStyle(show).position === 'absolute') return;
+      const now = at;
+      let tall = 0;
+      list.forEach((item, k) => { paint(k); tall = Math.max(tall, show.offsetHeight); });
+      paint(now);
+      if (tall) show.style.minHeight = `${tall}px`;
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { away = !entries[entries.length - 1].isIntersecting; if (span < 0) level(); arm(); }).observe(show);
+    window.addEventListener('resize', () => { if (show.offsetWidth !== span) level(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(level);
     paint(0);
+    level();
     arm();
   }
 
