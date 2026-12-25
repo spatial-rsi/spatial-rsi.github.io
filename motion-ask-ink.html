@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spatial-RSI motion prototype: Ask the scene (ink)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="web-fonts" media="print" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="img/motion-ask-ink/ask-fx.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--mo-ground); color: var(--mo-ink); font: 400 16px/1.6 var(--mo-f-text); -webkit-font-smoothing: antialiased; }
+  .page { width: min(1280px, calc(100% - 2 * clamp(20px, 5.56vw, 80px))); margin-inline: auto; padding-block: clamp(24px, 2.6vw, 36px) 64px; }
+  .page-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font: 500 12px/1 var(--mo-f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mo-ink-2); }
+  .page-kicker span { display: grid; place-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--mo-tint); color: var(--mo-ink); font-weight: 700; letter-spacing: .04em; }
+  .page h1 { margin: 0; font: 800 clamp(28px, 3.2vw, 44px)/1 var(--mo-f-display); letter-spacing: -.03em; }
+  .page-lead { max-width: 112ch; margin: 12px 0 clamp(16px, 1.8vw, 24px); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; color: var(--mo-ink-2); text-wrap: pretty; }
+  .page noscript p { margin: 0; padding: 24px; border-radius: 24px; background: var(--mo-sheet); color: var(--mo-ink-2); }
+</style>
+<script defer src="img/motion-ask-ink/three.classic.min.js"></script>
+<script defer src="img/design-options/case-flows.js"></script>
+<script defer src="img/motion-ask-ink/fx-room.js"></script>
+<script defer src="img/motion-ask-ink/ask-fx.js"></script>
+<link rel="stylesheet" href="img/motion-ask-ink/theme-c.css">
+<link rel="stylesheet" href="img/motion-ask-ink/ink.css">
+<script src="img/motion-ask-ink/embed.js" data-key="ask"></script>
+</head>
+<body>
+<main class="page">
+  <p class="page-kicker"><span>Motion prototype</span>SimSpace</p>
+  <h1>Ask the scene</h1>
+  <p class="page-lead">A scene state specifies object and camera positions, sizes, and poses for a room based on the input views. SimSpace poses questions about this geometry and computes their reference answers (GT) from the same state.</p>
+  <div data-motion-ask></div>
+  <noscript><p>This prototype needs JavaScript.</p></noscript>
+</main>
+<script>(function () { var fonts = document.getElementById('web-fonts'); if (fonts) fonts.media = 'all'; })();</script>
+</body>
+</html>

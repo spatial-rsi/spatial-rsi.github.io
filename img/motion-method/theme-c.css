@@ -1,0 +1,20 @@
+/* The colours of draft C on this motion prototype: cool paper with a grid, ink, one orange accent, black panels.
+   Loaded after the prototype's own sheet; it changes colours, outlines and shadows, never a size or a position. */
+:root {
+  --mo-ground: #f4f6f9; --mo-wash: #eef1f6; --mo-well: #e8ecf2; --mo-well-2: #d8dee8; --mo-sheet: #fff;
+  --mo-ink: #0f141a; --mo-ink-2: #3c4654; --mo-ink-3: #636d7a; --mo-hair: rgba(15, 20, 26, .16);
+  --mo-accent: #ff5a1f; --mo-accent-ink: #c2410c; --mo-accent-tint: #ffe8de; --mo-accent-wash: #fff3ec;
+  --mo-black: #0f141a; --mo-tint: #e8ecf2; --mo-mute: #c3cad5; --mo-muted: #c3cad5; --mo-bar: #c3cad5;
+  --mo-panel: #0f141a; --mo-dark: #0f141a;
+  --mo-shade-1: rgba(15, 20, 26, .08); --mo-shade-2: rgba(15, 20, 26, .16);
+  --mo-veil: rgba(244, 246, 249, .86); --mo-veil-soft: rgba(244, 246, 249, .5);
+  --tc-edge: 0 0 0 2px #0f141a, 5px 5px 0 2px #0f141a;
+  --tc-edge-small: 0 0 0 2px #0f141a, 3px 3px 0 2px #0f141a;
+}
+body { background-color: #f4f6f9; background-image: linear-gradient(rgba(37, 99, 180, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 180, .1) 1px, transparent 1px); background-size: 28px 28px; color: #0f141a; }
+:root { --mo-shadow: var(--tc-edge-small); --mo-shadow-lift: var(--tc-edge); }
+
+/* The embed form (#embed): the component alone on a clear ground, with room for its hard shadow. */
+html.is-embed body.mo-demo { background: none; }
+html.is-embed .mo-demo-wrap { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 4px 12px 14px 4px; }
+html.is-embed .mo-demo-title { display: none; }

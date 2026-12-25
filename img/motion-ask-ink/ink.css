@@ -1,0 +1,15 @@
+/* Ask the scene in the look of the ink diorama. Loaded after ask-fx.css and theme-c.css: the variables and the rules
+   that the option page gives to this component, and nothing of the page around it. */
+:root {
+  --paper: #f4f6f9; --card: #fff; --ink: #0f141a;
+  --grid: rgba(37, 99, 180, .1);
+  --grid-lines: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  --tc-edge: 0 0 0 2px #0f141a, 6px 6px 0 2px #0f141a;
+}
+.mo-ask { box-shadow: var(--tc-edge); }
+.mo-stage { border: 2px solid var(--ink); background: var(--paper); background-image: var(--grid-lines); background-size: 28px 28px; }
+.mo-stage canvas.mo-gl { pointer-events: none; }
+.mo-tag { border: 1.5px solid var(--mo-ink); border-radius: 7px; box-shadow: 2px 2px 0 var(--mo-ink); }
+.mo-tag--n { border-radius: 50%; }
+.mo-tag--name i { color: var(--mo-accent-ink); font-weight: 700; }
+.mo-cap { border: 1.5px solid var(--mo-ink); background: var(--mo-sheet); }

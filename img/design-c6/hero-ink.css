@@ -1,0 +1,41 @@
+/* The hero scene of the homepage draft as an ink diorama (hero-ink.js, from design option B): the box of the figure,
+   its tags, its place in the forms of the hero, and the chips of the block "SimSpace Scenes" as buttons of the one
+   clock of the states. Loaded after hero.css. Colours are those of the page: paper with the grid, ink, one orange
+   accent, a yellow marker. */
+
+/* ---------- the figure ---------- */
+.scene--ink .ink-room { position: relative; aspect-ratio: 1.2; overflow: hidden; background-color: var(--paper); background-image: var(--grid-lines); background-size: 28px 28px; cursor: grab; }
+.scene--ink .ink-room.is-drag { cursor: grabbing; }
+.scene--ink .ink-room.is-still { cursor: default; }
+.scene--ink .ink-room canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: auto; }
+.scene--ink .fxh-gl { pointer-events: none; }
+.scene--ink .fxh-ov { touch-action: pan-y; }
+.scene--ink .fxh-tags { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
+
+/* the tags of the figure: each lies at the top left of its layer and is moved by a transform */
+.fxh-tag, .fxh-note, .fxh-tip { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; will-change: transform, opacity; font: 700 11px/14px var(--f-mono); color: var(--ink); }
+.fxh-dim { padding: 3px 7px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--card); box-shadow: 2px 2px 0 var(--ink); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.fxh-role { padding: 3px 9px 4px; border: 1.5px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; }
+.fxh-role--t { background: var(--accent); }
+.fxh-role--r { background: var(--ink); color: var(--marker); }
+.fxh-note { padding: 4px 8px 5px; border-radius: 5px; background: var(--marker); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.fxh-tip { display: grid; gap: 2px; max-width: calc(100% - 12px); padding: 6px 9px 7px; border: 2px solid var(--ink); border-radius: 9px; background: var(--card); box-shadow: 3px 3px 0 var(--ink); white-space: normal; font-weight: 500; color: var(--ink-2); }
+.fxh-tip b { font-weight: 700; color: var(--ink); }
+/* the marks of the example question: where I stand, what I face, and the object that is asked about, which
+   carries the reference answer once it is given */
+.fxh-mark { padding: 3px 8px 4px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--marker); font-size: 11px; letter-spacing: .03em; }
+.fxh-mark--t { background: var(--accent); color: var(--ink); }
+.fxh-mark--t.is-answer { border-color: var(--ok); background: var(--ok); box-shadow: 2px 2px 0 var(--ink); color: #fff; font-size: 12.5px; }
+
+/* ---------- the scene and the case in one picture (data-hero="duo") ----------
+   The scene stands on the paper of the page, without a card: under the row of input views and its arrow, above the
+   example question, beside the case, and out to the right as far as the window allows. No part covers another. */
+.duo-room.scene--ink { top: 150px; left: 312px; }
+.duo-room.scene--ink .ink-room { background: none; }
+@media (max-width: 1159px) {
+  .duo-room.scene--ink { top: auto; left: auto; }
+}
+
+/* ---------- the chips of the block: a click shows that state, in the block and in the scene ---------- */
+.hero .scene-checks [data-c] { cursor: pointer; }
+.hero .scene-checks [data-c]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

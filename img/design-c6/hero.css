@@ -1,0 +1,357 @@
+/* Design C5: the hero of draft C in several forms. Colours, type, borders and shadows are those of draft C. */
+
+/* the switch between the forms, and the line that says what the form shows */
+.hero-switch { position: fixed; z-index: 60; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 20px); padding: 6px 7px 6px 14px; overflow-x: auto; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 4px 4px 0 var(--ink); font: 700 12px/1 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.hero-switch b { margin-right: 6px; color: var(--ink-3); }
+.hero-switch a { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.hero-switch a:hover { background: var(--paper-2); }
+.hero-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+.hero-lead { max-width: min(600px, 52vw); margin-top: clamp(16px, 1.8vw, 24px); font: 500 clamp(16px, 1.32vw, 19px)/1.5 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+.hero-note { display: flex; align-items: baseline; gap: 10px; max-width: min(560px, 52vw); margin-top: 20px; font: 500 13.5px/1.45 var(--f-text); color: var(--ink-2); }
+.hero-note b { flex: none; padding: 3px 7px; border-radius: 5px; background: var(--marker); color: var(--ink); font: 700 11px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* a wall of cards: the pointer has to reach the cards through the title block */
+.hero-veil, .hero-grid { pointer-events: none; }
+.hero[data-hero="cards"] .hero-inner, .hero[data-hero="reel"] .hero-inner { pointer-events: none; }
+.hero[data-hero="cards"] .hero-inner :is(.pill, .hero-note), .hero[data-hero="reel"] .hero-inner :is(.pill, .hero-note) { pointer-events: auto; }
+.hero[data-hero="cards"] .wall, .hero[data-hero="reel"] .wall { gap: 20px; transform: rotate(-7deg); }
+.hero[data-hero="cards"] .wall-col, .hero[data-hero="reel"] .wall-col { gap: 20px; width: clamp(200px, 17.5vw, 280px); }
+.hero[data-hero="cards"] .wall-col:hover, .hero[data-hero="reel"] .wall-col:hover { animation-play-state: paused; }
+.hero[data-hero="cards"] .hero-veil, .hero[data-hero="reel"] .hero-veil { background:
+  linear-gradient(180deg, var(--paper) 0, rgba(244, 246, 249, 0) 13%, rgba(244, 246, 249, 0) 84%, var(--paper) 100%),
+  linear-gradient(90deg, var(--paper) 0, rgba(244, 246, 249, .97) 38%, rgba(244, 246, 249, .9) 52%, rgba(244, 246, 249, .2) 64%, rgba(244, 246, 249, 0) 100%); }
+
+.pics { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 2px; background: var(--ink); }
+.pics i { display: block; background-color: var(--paper-2); background-repeat: no-repeat; }
+.wall-col .pics i { border: 0; border-radius: 0; box-shadow: none; background-origin: padding-box; }
+
+.wcard, .wreel { display: block; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 5px 5px 0 rgba(15, 20, 26, .9); cursor: pointer; transition: translate .18s var(--ease), box-shadow .18s var(--ease); }
+.wcard:hover, .wreel:hover { translate: -3px -3px; box-shadow: 9px 9px 0 var(--accent); }
+.wcard .pics { border-bottom: 2px solid var(--ink); }
+.wcard-body { display: grid; gap: 8px; padding: 11px 12px 13px; }
+.wcard-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.wcard-tags em { font: 700 10.5px/1 var(--f-mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.wcard-q { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font: 600 13.5px/1.34 var(--f-text); color: var(--ink); }
+.wcard .result { gap: 7px; font-size: 13px; }
+.wcard .stamp { width: 20px; height: 20px; font-size: 11px; }
+
+.wreel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper-2); }
+.wreel-plate { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px 9px; border-top: 2px solid var(--ink); font: 700 13.5px/1.2 var(--f-text); color: var(--ink); }
+.wreel-plate b::before { content: ""; display: inline-block; margin-right: 7px; border-block: 5px solid transparent; border-left: 8px solid var(--accent); }
+.wreel-plate em { font: 700 11px/1 var(--f-mono); font-style: normal; color: var(--ink-3); }
+
+/* one block beside the title: a case on stage, or a scene */
+.show { position: absolute; z-index: 2; top: 50%; right: 0; translate: 0 -50%; width: clamp(320px, 30.5vw, 452px); pointer-events: auto; }
+.hero[data-hero="stage"] .sticker, .hero[data-hero="scene"] .sticker { position: relative; right: auto; bottom: auto; margin-top: 30px; rotate: -2deg; }
+.stage-wrap { position: relative; }
+.stage-back { position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--marker); translate: -13px 11px; rotate: -3deg; }
+.stage { position: relative; display: grid; gap: 13px; min-height: 452px; padding: 16px 18px 26px; align-content: start; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); box-shadow: 8px 8px 0 var(--ink); rotate: 1deg; cursor: pointer; }
+.stage-head { display: flex; align-items: center; gap: 8px; }
+.stage-count { margin-left: auto; font: 700 12px/1 var(--f-mono); letter-spacing: .08em; color: var(--ink-3); }
+.stage .pics { overflow: hidden; border: 2px solid var(--ink); border-radius: 12px; }
+.stage-q { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; margin: 0; font: 700 clamp(17px, 1.42vw, 21px)/1.2 var(--f-display); letter-spacing: -.02em; }
+.stage-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stage-row { display: grid; grid-template-columns: 118px 1fr; align-items: start; gap: 10px; padding: 7px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.stage-step { padding-top: 3px; font: 700 10.5px/1.4 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.stage-row .result { gap: 8px; font-size: 13.5px; }
+.stage-row .stamp { width: 21px; height: 21px; font-size: 12px; }
+.stage.is-in .stage-row { animation: stage-row .5s var(--ease) both; animation-delay: calc(.3s + var(--k) * .7s); }
+@keyframes stage-row { from { opacity: 0; translate: 0 8px; } }
+.stage-open { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); box-shadow: 3px 3px 0 var(--accent); color: #fff; font: 700 13.5px/1 var(--f-text); cursor: pointer; }
+.stage-open .icon { width: 16px; height: 16px; }
+.stage-bar { position: absolute; right: 18px; bottom: 11px; left: 18px; height: 4px; overflow: hidden; border-radius: 2px; background: var(--paper-2); }
+.stage-bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; scale: 0 1; }
+.stage.is-in .stage-bar::after { animation: stage-bar 7.6s linear forwards; }
+.show.is-held .stage-bar::after { animation-play-state: paused; }
+@keyframes stage-bar { to { scale: 1 1; } }
+.stage-rail { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 26px; }
+.stage-dot { width: 36px; height: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 9px; background-color: var(--paper-2); background-repeat: no-repeat; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.stage-dot[aria-current="true"] { translate: -1px -1px; box-shadow: 4px 4px 0 var(--accent); }
+
+.scene { margin: 0; overflow: hidden; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); box-shadow: 8px 8px 0 var(--ink); }
+.scene canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.22; touch-action: pan-y; }
+.scene figcaption { display: flex; align-items: center; gap: 9px; padding: 10px 14px 11px; border-top: 2px solid var(--ink); font: 700 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.scene figcaption::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.scene figcaption a { color: inherit; text-decoration: none; }
+.scene figcaption a::after { content: " \2193"; }
+.scene-loops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.scene-loops .wreel { border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
+.scene-loops .wreel:hover { box-shadow: 6px 6px 0 var(--accent); }
+.scene-loops .wreel-plate { justify-content: center; padding: 5px 4px 6px; font-size: 10.5px; text-align: center; }
+.scene-loops .wreel-plate em, .scene-loops .wreel-plate b::before { display: none; }
+
+@media (max-height: 800px) and (min-width: 1041px) { .show { scale: .86; transform-origin: right center; } }
+@media (max-width: 1040px) {
+  .show { position: relative; top: auto; right: auto; translate: none; width: min(100%, 480px); margin-top: 36px; }
+  .hero-note, .hero-lead { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage.is-in .stage-row, .stage.is-in .stage-bar::after { animation: none; }
+  .wcard, .wreel { transition: none; }
+}
+
+/* SimSpace scenes: the view, the question and the reference answer change with the transformation (data-check of the hero) */
+.wscene { display: block; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 5px 5px 0 rgba(15, 20, 26, .9); cursor: pointer; transition: translate .18s var(--ease), box-shadow .18s var(--ease); }
+.wscene:hover { translate: -3px -3px; box-shadow: 9px 9px 0 var(--accent); }
+.wscene-view, .wmini { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #c4b9a6; }
+.wscene-view { border-bottom: 2px solid var(--ink); }
+:is(.wscene-view, .wmini) img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+:is(.wscene, .wmini) [data-t] { display: none; }
+.hero[data-check="0"] :is(.wscene, .wmini) [data-t="0"], .hero[data-check="1"] :is(.wscene, .wmini) [data-t="1"],
+.hero[data-check="2"] :is(.wscene, .wmini) [data-t="2"], .hero[data-check="3"] :is(.wscene, .wmini) [data-t="3"] { display: block; }
+.wscene-check { position: absolute; left: 9px; bottom: 9px; padding: 4px 7px 5px; border-radius: 5px; background: var(--ink); color: #fff; font: 700 10.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.wscene-check:not([data-t="0"]) { background: var(--accent); color: var(--ink); }
+.wscene-body { display: grid; gap: 8px; padding: 11px 12px 13px; }
+.wscene-q { height: calc(4 * 1.36em); overflow: hidden; font: 600 12.5px/1.36 var(--f-text); color: var(--ink); }
+.wscene-a { overflow: hidden; font: 700 12px/1.5 var(--f-mono); color: var(--ink); white-space: nowrap; }
+.wscene-a small { margin-right: 8px; font: 500 11px/1.5 var(--f-text); color: var(--ink-3); }
+.wscene-a b { padding: 2px 7px 3px; border-radius: 5px; background: var(--marker); }
+.scene-minis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 18px; }
+.wmini { border: 2px solid var(--ink); border-radius: 9px; box-shadow: 3px 3px 0 var(--ink); transition: translate .18s var(--ease), box-shadow .18s var(--ease); }
+.wmini:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--accent); }
+.scene-checks { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; font: 700 10.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.scene-checks span { padding: 5px 9px 6px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); }
+.hero[data-check="0"] .scene-checks [data-c="0"], .hero[data-check="1"] .scene-checks [data-c="1"],
+.hero[data-check="2"] .scene-checks [data-c="2"], .hero[data-check="3"] .scene-checks [data-c="3"] { background: var(--ink); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .wscene, .wmini { transition: none; } }
+
+/* ---------- the scene and the case in one picture (data-hero="duo") ----------
+   One box of 660 by 736 beside the title block. Its right column reads from the top: the five input views of the
+   scene in a row, the arrow named SimSpace, the scene on the paper with its label below it, and one example question
+   with its reference answer. The case stands at the lower left BESIDE the scene and the question (no part covers
+   another). The box is laid out in pixels and scaled as a whole with the window. */
+.hero[data-hero="duo"] .hero-grid { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 58%, rgba(0, 0, 0, .5) 100%); mask-image: linear-gradient(90deg, #000 0, #000 58%, rgba(0, 0, 0, .5) 100%); }
+.hero[data-hero="duo"] { --sw: 1; --sh: 1; --bw: 660px; }
+.show--duo { width: var(--bw); height: 736px; pointer-events: none; scale: min(var(--sw), var(--sh)); transform-origin: right center; }
+.show--duo > * { pointer-events: auto; }
+/* how far the scene may run past the box to the right: it stops 6 px before the edge of the window */
+.show--duo { --bleed: min(88px, (max(var(--gutter), (100vw - 1280px) / 2) - 6px) / min(var(--sw), var(--sh))); }
+/* the input views: five photographs of one room in the order of the figure of the paper, each with its number.
+   The row runs as far to the right as the question under the scene (24 px short of the scene itself). */
+.sim-in { position: absolute; z-index: 1; top: 0; right: calc(24px - var(--bleed)); width: 500px; --x: calc(350px - var(--bleed) / 2); }   /* --x: the middle of the scene, where the arrow comes down */
+.sim-label, .sim-kicker { display: flex; align-items: center; gap: 7px; font: 700 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.sim-label::before, .sim-kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.sim-views { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.sim-view { position: relative; display: block; overflow: hidden; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); box-shadow: 3px 3px 0 var(--ink); }
+.sim-view:nth-child(odd) { rotate: -1.6deg; }
+.sim-view:nth-child(even) { rotate: 1.3deg; translate: 0 4px; }
+.sim-view img { display: block; width: 100%; height: auto; aspect-ratio: 634 / 476; object-fit: cover; }
+.sim-view i { position: absolute; left: 4px; top: 4px; min-width: 17px; padding: 2px 4px 3px; border-radius: 4px; background: var(--ink); color: #fff; font: 700 10.5px/1 var(--f-mono); font-style: normal; text-align: center; }
+/* the arrow from the views to the scene: a bracket under the five views (they are one group), a stem down to the
+   scene, and the name of what maps the one to the other */
+.sim-arrow { position: relative; height: 42px; margin-top: 12px; }
+.sim-arrow::before { content: ""; position: absolute; top: 0; right: 3px; left: 3px; height: 10px; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 9px 9px; transform-origin: var(--x) 0; }
+.sim-arrow i { position: absolute; left: var(--x); top: 10px; bottom: 9px; width: 2px; margin-left: -1px; background: var(--ink); transform-origin: 50% 0; }
+.sim-arrow i::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -7px; border-inline: 7px solid transparent; border-top: 9px solid var(--ink); }
+.sim-arrow b { position: absolute; left: calc(var(--x) + 15px); top: 14px; padding: 3px 8px 4px; border-radius: 5px 9px 6px 8px; background: var(--marker); font: 800 16px/1 var(--f-display); letter-spacing: -.02em; rotate: -2deg; }
+/* the example question and its reference answer, under the scene: the scene begins at 150 px and is as high as
+   its width (348 px and the bleed) over 1.2, its label takes 39 px, and 8 px stay free */
+.sim-ask { position: absolute; z-index: 1; top: calc(150px + (348px + var(--bleed)) / 1.2 + 47px); left: 316px; right: calc(24px - var(--bleed)); padding: 13px 16px 13px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); box-shadow: 6px 6px 0 var(--ink); }
+.sim-kicker { color: var(--ink-2); font-size: 10.5px; }
+.sim-q { margin: 8px 0 0; font: 600 17px/1.3 var(--f-text); letter-spacing: -.005em; color: var(--ink); }
+.sim-q-off { color: rgba(15, 20, 26, .22); }   /* the words that are not asked yet stand in a pale tone, so the card is never empty */
+.sim-a { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; }
+.sim-a small { font: 700 10.5px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.sim-a b { padding: 2px 9px 4px; border-radius: 6px 10px 7px 9px; background: var(--marker); font: 800 21px/1.1 var(--f-display); letter-spacing: -.02em; }
+.sim-a .stamp { margin-left: -2px; background: var(--card); }
+.sim-rule { margin: 8px 0 0; font: 500 11.5px/1.35 var(--f-text); color: var(--ink-2); }
+/* A round of the picture, played by hero-ink.js: under .is-run each part waits for its turn (.is-on, .is-asked,
+   .is-answered). Without .is-run every part is on show at once, with no transition: reduced motion, no WebGL, no
+   script. */
+.is-run .sim-view { transition: opacity .35s var(--ease), filter .35s var(--ease), box-shadow .35s var(--ease); }
+.is-run .sim-arrow::before, .is-run .sim-arrow i, .is-run .sim-arrow b { transition: opacity .12s linear, scale .3s var(--ease), translate .3s var(--ease); }
+.is-run .sim-arrow i { transition-delay: 0s, .24s, 0s; }
+.is-run .sim-arrow b { transition-delay: .3s, 0s, .3s; }
+.is-run .sim-view:not(.is-on) { opacity: .4; filter: grayscale(1); box-shadow: 0 0 0 var(--ink); }
+.is-run .sim-arrow:not(.is-on)::before, .is-run .sim-arrow:not(.is-on) i, .is-run .sim-arrow:not(.is-on) b { opacity: 0; transition: opacity .4s var(--ease), scale 0s .4s, translate 0s .4s; }
+.is-run .sim-arrow:not(.is-on)::before { scale: 0 1; }
+.is-run .sim-arrow:not(.is-on) i { scale: 1 0; }
+.is-run .sim-arrow:not(.is-on) b { translate: -8px 0; }
+.is-run .sim-ask:not(.is-asked) .sim-q-on { color: rgba(15, 20, 26, .22); transition: color .45s var(--ease); }
+.is-run .sim-ask:not(.is-answered) :is(.sim-a, .sim-rule) { opacity: 0; transition: opacity .45s var(--ease); }
+.is-run .sim-ask.is-answered .sim-a b { animation: sim-pop .5s var(--ease) both; }
+.is-run .sim-ask.is-answered .sim-a .stamp { animation: sim-pop .5s var(--ease) .18s both; }
+.is-run .sim-ask.is-answered .sim-rule { transition: opacity .4s var(--ease) .3s; }
+@keyframes sim-pop { from { opacity: 0; scale: .5; } 60% { opacity: 1; scale: 1.12; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .is-run .sim-view, .is-run .sim-arrow::before, .is-run .sim-arrow i, .is-run .sim-arrow b { transition: none; } }
+.duo-room { position: absolute; top: 124px; left: 318px; right: calc(-1 * var(--bleed)); width: auto; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.duo-room canvas { aspect-ratio: 1.1; }
+.duo-room figcaption { position: absolute; right: 24px; bottom: -39px; padding: 8px 13px 9px 11px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: var(--shadow-small); }
+.duo-case { position: absolute; z-index: 2; left: 0; bottom: 0; width: 296px; }
+.duo-case .stage-back { translate: -11px 10px; }
+.duo-case .stage { min-height: 372px; gap: 10px; padding: 13px 15px 23px; box-shadow: 7px 7px 0 var(--ink); }
+.duo-case .stage-q { font-size: 16.5px; }
+.duo-case .stage-rows { gap: 5px; }
+.duo-case .stage-row { grid-template-columns: 92px 1fr; gap: 8px; padding: 5px 8px 6px; }
+.duo-case .stage-step { font-size: 9.5px; }
+.duo-case .stage-row .result { gap: 7px; font-size: 12.5px; }
+.duo-case .stage-row .stamp { width: 19px; height: 19px; font-size: 11px; }
+.duo-case .stage-open { height: 29px; padding: 0 9px 0 13px; font-size: 12.5px; }
+.duo-case .stage-bar { right: 15px; left: 15px; }
+.duo-case.is-held .stage-bar::after { animation-play-state: paused; }
+.duo-case .stage-rail { gap: 6px; margin-top: 20px; }
+.duo-case .stage-dot { width: 27px; height: 27px; border-radius: 8px; }
+.show--duo .sticker { position: absolute; right: 0; bottom: 4px; width: 240px; margin: 0; rotate: 4deg; }
+@media (max-width: 1399px) { .hero[data-hero="duo"] { --sw: .9; } }
+@media (max-width: 1320px) { .hero[data-hero="duo"] { --sw: .8; } }
+@media (max-height: 800px) { .hero[data-hero="duo"] { --sh: .9; } }
+@media (max-height: 700px) { .hero[data-hero="duo"] { --sh: .8; } }
+@media (min-width: 1160px) { .hero[data-hero="duo"] :is(.hero-lead, .authors, .affiliations, .author-note, .pills, .hero-note) { max-width: calc(100% - var(--bw) * min(var(--sw), var(--sh)) - 44px); } }
+@media (max-width: 1159px) {
+  .show--duo { position: relative; top: auto; right: auto; translate: none; display: grid; gap: 24px; width: min(100%, 480px); height: auto; margin-top: 64px; scale: none; pointer-events: auto; }   /* at 1024 by 768 the row of views begins under the first screen, not under the bar of the options */
+  .sim-in, .sim-ask, .duo-room, .duo-case { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: auto; }
+  .sim-in { order: -2; margin-bottom: -18px; --x: 50%; }   /* the views, the arrow close above the scene, the scene, the question */
+  .duo-room { order: -1; }
+  .duo-room canvas { aspect-ratio: 1.22; }
+  .duo-room figcaption { position: relative; right: auto; bottom: auto; display: inline-flex; margin-top: 2px; }
+  .sim-ask { margin: -6px 6px 0 0; }
+  .duo-case { margin: 6px 0 0 10px; }
+  .show--duo .sticker { position: relative; right: auto; bottom: auto; width: 268px; rotate: -2deg; }
+}
+@media (max-width: 480px) { .sim-views { gap: 7px; } .sim-q { font-size: 16px; } }
+
+/* ---------- the video section on the paper, like the other sections ---------- */
+#video.board { margin-inline: 0; border-radius: 0; background: none; color: inherit; }
+#video.board::before { content: none; }
+#video.board h2 { color: inherit; }
+#video.board .lead, #video.board .kicker { color: var(--ink-2); }
+#video.board .kicker span { background: var(--ink); color: var(--marker); }
+#video.board :focus-visible { outline-color: var(--accent); }
+#video .video-frame { border-color: var(--ink); box-shadow: var(--shadow); }
+/* The player takes the whole row. The chapters are one strip at the foot of the same card: six parts, named like the sections of
+   the paper, and under Method and Experiments the steps they hold. */
+#video .video-row { grid-template-columns: minmax(0, 1fr); }
+#video .chapters { padding: 7px 6px; border-top: 2px solid var(--ink); background: var(--card); }
+#video .chapters ol { display: flex; flex: none; justify-content: space-between; column-gap: 0; }
+#video .chapters ol > li { flex: 0 1 auto; flex-direction: column; justify-content: center; gap: 3px; padding: 0 6px; border-left: 1px solid var(--rule); }
+#video .chapters ol > li:first-child { border-left: 0; }
+#video .chapters button::before { content: none; }
+#video .chapters .part { align-items: baseline; gap: 8px; width: auto; padding: 5px 8px; border: 0; border-radius: 8px; font: 700 16px/1.2 var(--f-display); letter-spacing: -.012em; white-space: nowrap; }
+#video .chapters .part b { font-weight: inherit; }
+#video .chapters .at { font: 500 11.5px/1 var(--f-mono); letter-spacing: 0; color: var(--ink-3); }
+#video .chapters .part:hover { color: var(--accent-ink); }
+#video .chapters .part[aria-current] { background: var(--marker); color: var(--ink); }
+#video .chapters .part[aria-current] .at { color: var(--ink); }
+#video .subs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0 0 2px 8px; list-style: none; }
+#video .subs li { display: block; }
+#video .subs button { display: inline-flex; width: auto; height: 22px; padding: 0 8px; border: 1.5px solid #cfd6df; border-radius: 999px; background: var(--card); font: 500 11.5px/1 var(--f-text); color: var(--ink-2); white-space: nowrap; }
+#video .subs button:hover { border-color: var(--ink); color: var(--ink); }
+#video .subs button[aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 600; }
+@media (max-width: 1240px) {
+  #video .chapters { padding: 7px 12px; }
+  #video .chapters ol { flex-wrap: wrap; justify-content: flex-start; gap: 4px 16px; }
+  #video .chapters ol > li { padding: 0; border-left: 0; }
+}
+@media (max-width: 720px) {
+  #video .chapters { padding: 4px 12px; }
+  #video .chapters ol { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  #video .chapters ol > li { padding: 5px 0; border-left: 0; border-top: 1px solid var(--rule); }
+  #video .chapters ol > li:first-child { border-top: 0; }
+  #video .subs { padding-bottom: 4px; }
+}
+
+/* ---------- draft 6: the live question at the place of the turning scene (data-hero="ask") ----------
+   The box of the duo form (660 by 736, scaled as a whole with the window): the row of scene prints at its top right,
+   and at its lower edge, across the whole box, the SimSpace question as a live window. The window is the page
+   motion-ask in its embed form, drawn 1000 px wide and scaled to the box; it stands under the title, never on it. */
+.hero[data-hero="ask"] .hero-grid { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 58%, rgba(0, 0, 0, .5) 100%); mask-image: linear-gradient(90deg, #000 0, #000 58%, rgba(0, 0, 0, .5) 100%); }
+.hero[data-hero="ask"] { --sw: 1; --sh: 1; --bw: 660px; }
+.ask-win { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; }
+.ask-tab { display: flex; align-items: center; gap: 10px; margin: 0 8px 10px 0; font: 600 13px/1 var(--f-text); }
+.ask-tab b { padding: 5px 8px 4px; border-radius: 6px; background: var(--ink); color: var(--marker); font: 700 10.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.ask-tab b::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--accent); animation: live-dot 1.6s var(--ease) infinite; }
+.ask-tab strong { font: 800 19px/1 var(--f-display); letter-spacing: -.03em; }
+.ask-tab a { margin-left: auto; padding: 6px 11px 7px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: var(--shadow-small); color: var(--ink); font: 700 10.5px/1 var(--f-mono); letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.ask-tab a::after { content: " \2193"; }
+.ask-tab a:hover, .ask-tab a:focus-visible { background: var(--ink); color: #fff; }
+.ask-win .live { margin: 0 -8px 0 0; height: 430px; }
+@keyframes live-dot { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .ask-tab b::before { animation: none; } }
+@media (max-width: 1399px) { .hero[data-hero="ask"] { --sw: .9; } }
+@media (max-width: 1320px) { .hero[data-hero="ask"] { --sw: .8; } }
+@media (max-height: 800px) { .hero[data-hero="ask"] { --sh: .9; } }
+@media (max-height: 700px) { .hero[data-hero="ask"] { --sh: .8; } }
+@media (min-width: 1160px) { .hero[data-hero="ask"] :is(.hero-lead, .authors, .affiliations, .author-note, .pills, .hero-note) { max-width: calc(100% - var(--bw) * min(var(--sw), var(--sh)) - 44px); } }
+@media (max-width: 1159px) {
+  .show--ask { width: 100%; }
+  .show--ask .sim-in { max-width: 480px; margin-bottom: 0; }
+  .ask-win { position: relative; right: auto; bottom: auto; left: auto; }
+  .ask-win .live { margin: 0 -12px 0 -4px; height: 640px; }
+}
+
+/* ---------- draft 6: three live windows under the hero (data-row="trio") ----------
+   One window per live part, each the page of that part in its embed form, drawn 1180 px wide and scaled to its
+   column. A window is a link to the section where the part runs at full size; a line joins the three. */
+.hero[data-row="trio"] { min-height: 0; padding-bottom: 44px; }
+.trio { position: relative; isolation: isolate; padding: 4px 0 clamp(44px, 5vw, 76px); }
+.trio-row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 34px); margin: 0; padding: 0; list-style: none; }
+.trio-row::before { content: ""; position: absolute; z-index: -1; top: clamp(90px, 9vw, 130px); right: 8%; left: 8%; border-top: 2px dashed var(--ink); }
+.trio-item { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.trio-win { display: block; padding: 8px 4px 2px 8px; overflow: hidden; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); transition: translate .18s var(--ease), box-shadow .18s var(--ease); }
+.trio-item:nth-child(2) .trio-win { box-shadow: 6px 6px 0 var(--accent); }
+.trio-win:hover, .trio-win:focus-visible { translate: -2px -3px; box-shadow: 9px 9px 0 var(--accent); }
+.trio-win .live { margin: 0; aspect-ratio: 1296 / 806; height: auto !important; }   /* one shape for the three windows, whatever height a frame reports */
+.trio-win .live iframe { pointer-events: none; }
+.trio-cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; margin: 0; }
+.trio-cap b { grid-row: span 2; align-self: start; display: grid; place-items: center; min-width: 34px; height: 28px; padding: 0 6px; border-radius: 7px; background: var(--ink); color: var(--marker); font: 700 13px/1 var(--f-mono); rotate: -4deg; }
+.trio-cap strong { font: 800 clamp(19px, 1.7vw, 24px)/1.05 var(--f-display); letter-spacing: -.035em; }
+.trio-cap span { font: 500 14.5px/1.4 var(--f-text); color: var(--ink-2); text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .trio-win { transition: none; } }
+/* The SimSpace question at full size under the row. A dashed line falls from the number of window 02 to it. */
+.trio { --open-gap: clamp(22px, 2.4vw, 32px); }
+.trio-open { margin-top: var(--open-gap); scroll-margin-top: 84px; }
+.trio-item.is-open .trio-cap { position: relative; }
+.trio-item.is-open .trio-cap::after { content: ""; position: absolute; left: 16px; top: 36px; bottom: calc(-1 * var(--open-gap) - 2px); border-left: 2px dashed var(--ink); }
+@media (max-width: 899px) { .trio-row { display: none; } .trio-open { margin-top: 0; } }   /* a narrow window shows the parts once, in their sections; a window narrowed after the load keeps the question here */
+
+/* ---------- draft 6: a tighter page ----------
+   Less air between the sections, under their heads and around the row of live windows. The hero keeps its size. */
+.section { padding-block: var(--section-pad); }
+/* A jump to a section lands with the last cards of the section before it above the window: the fixed bar no longer lies over their lower edge. */
+html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--section-pad) - 10px); }
+.head { margin-bottom: clamp(20px, 2.6vw, 34px); }
+.highlights { padding-top: clamp(26px, 3vw, 44px); }
+.trio { padding-bottom: clamp(26px, 3vw, 44px); }
+.footer { padding-top: clamp(40px, 5vw, 68px); }
+
+/* ---------- draft 6, v9: the key numbers and the three findings of the paper ----------
+   A row of four numbers opens the results. The three findings follow as dark cards, each with the numbers behind it. */
+.big-row { list-style: none; margin: 0 0 clamp(14px, 1.6vw, 22px); padding: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: clamp(12px, 1.4vw, 20px); }
+.big-row li { padding: 16px 18px 17px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow-small); }
+.big-row li:first-child { background: var(--marker); }
+.big-row strong { display: block; font: 800 clamp(30px, 3.1vw, 44px)/1 var(--f-display); letter-spacing: -.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.big-row strong i { font-style: normal; color: var(--accent-ink); }
+.big-row span { display: block; margin-top: 9px; font-size: 14px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-bottom: clamp(22px, 2.6vw, 34px); }
+.finding { display: flex; flex-direction: column; padding: 18px 20px 18px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: #fff; box-shadow: 6px 6px 0 var(--accent); }
+.finding-tag { align-self: flex-start; margin-bottom: 14px; padding: 5px 8px; border-radius: 6px; background: var(--marker); color: var(--ink); font: 700 11.5px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; rotate: -3deg; }
+.finding-text { font: 600 clamp(16.5px, 1.32vw, 19.5px)/1.38 var(--f-display); letter-spacing: -.012em; text-wrap: pretty; }
+.finding-text mark { margin: 0; color: var(--ink); }   /* no pull on the neighbours: a white comma after the marker must stay on the dark ground */
+.finding-proof { margin-top: auto; padding-top: 16px; font: 500 12.5px/1.5 var(--f-mono); color: #b9c2cd; }
+.finding-proof b { color: var(--marker); font-weight: 700; }
+.delta { display: inline-block; margin-left: 4px; padding: 2px 5px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--marker); color: var(--ink); font: 700 11px/1 var(--f-mono); font-style: normal; white-space: nowrap; vertical-align: 1px; }
+.chart-note b { color: var(--ink); }
+.chart--note .chart-note { color: var(--ink-2); }
+@media (max-width: 1080px) { .big-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .findings { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .big-row strong { font-size: 27px; } .big-row li { padding: 13px 14px 14px; } }
+.bars--named li { grid-template-columns: minmax(0, 47%) minmax(0, 1fr) 4.4ch; }
+@media (max-width: 720px) { .bars--named li { grid-template-columns: minmax(0, 1fr) 4.4ch; } }
+
+/* ---------- draft 6, v13: the mark of the project before the name ----------
+   Five flat shapes in their own colours, drawn inline. In the title the mark stands on the baseline, about as high
+   as the capitals. Beside the box of the hero (from 1160 px) the name is set smaller by the width that the mark
+   takes, so the line keeps its right edge. Below that the line has the room and the name keeps its size. */
+.title-logo { display: inline-block; width: auto; height: .7em; margin-right: .07em; vertical-align: baseline; }
+@media (min-width: 1160px) { .title-name { font-size: calc(clamp(56px, 13vw, 184px) * .8765); } }
+.nav-logo { display: inline-block; width: auto; height: 20px; margin: -3px 7px -3px 0; vertical-align: -4px; }
+
+/* Tablet widths: the nine links fit the bar without scrolling, and the four hero buttons stay on one row beside the stage. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .nav-capsule { padding-left: 14px; }
+  .nav-mark { padding-right: 8px; font-size: 16px; }
+  .nav-links a { padding: 9px 7px; font-size: 13px; }
+}
+@media (min-width: 1160px) and (max-width: 1260px) {
+  .hero[data-hero="duo"] .pills { gap: 8px; }
+  .hero[data-hero="duo"] .pill { gap: 7px; padding: 0 13px 0 11px; font-size: 14.5px; }
+}

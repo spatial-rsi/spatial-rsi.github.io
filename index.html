@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning. Results, overview video, method figures, step-by-step case studies and failure analysis.">
+<title>Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/design-c6/spatial-rsi-logo-32.png">
+<link rel="icon" type="image/svg+xml" href="img/design-c6/spatial-rsi-logo.svg">
+<link rel="apple-touch-icon" href="img/design-c6/spatial-rsi-logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" id="web-fonts" media="print" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="img/design-c/app.css">
+<link rel="stylesheet" href="img/design-c6/hero.css?v=18">
+<link rel="stylesheet" href="img/design-c6/hero-ink.css?v=13">
+<link rel="stylesheet" href="img/design-c6/live.css?v=11">
+<link rel="stylesheet" href="img/design-c/appendix-flows.css">
+<style>
+#appendix { --af-font: var(--f-text); --af-mono: var(--f-mono); --af-accent: var(--accent-ink); --af-tab-bg: var(--card); --af-tab-ink: var(--ink); --af-tab-rim: var(--ink); --af-tab-hover: var(--ink); --af-tab-on: var(--ink); --af-tab-on-ink: #fff; --af-panel-border: 2px solid var(--ink); --af-panel-radius: var(--radius); --af-panel-shadow: var(--shadow); }
+#appendix .af-tab { border-width: 2px; }
+#appendix .af-tab[aria-selected="true"] { box-shadow: 3px 3px 0 var(--accent); }
+#appendix .af-flow, #appendix .af-fig { max-width: none; }
+@supports (grid-template-rows: subgrid) { @media (min-width: 721px) { #highlights .clip-row { grid-template-rows: auto 1fr; } #highlights .clip { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; } } }
+</style>
+<script defer src="img/design-c6/content.js?v=11"></script>
+<script defer src="img/design-options/extra-cases.js"></script>
+<script defer src="img/release-preview/clips.js"></script>
+<script defer src="img/design-c6/scenes.js?v=11"></script>
+<script defer src="img/design-c6/app.js?v=16"></script>
+<script defer src="img/design-c6/live.js?v=12"></script>
+<script defer src="img/design-c/case-flows.js"></script>
+<script defer src="img/design-c/appendix-flows.js"></script>
+<script defer src="img/motion-ask-ink/three.classic.min.js"></script>
+<script defer src="img/motion-ask-ink/fx-room.js"></script>
+<script defer src="img/motion-ask-ink/ask-fx.js"></script>
+<script defer src="img/design-c6/hero-ink.js?v=14"></script>
+<noscript><style>.clip-canvas{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="nav-capsule" aria-label="Main navigation">
+    <a class="nav-mark" href="#top"><svg class="nav-logo" viewBox="27.75 7.875 136.5 176.25" aria-hidden="true" focusable="false"><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L87 10.5C93 7 99 7 105 10.5L160.5 42.75C165.5 45.75 165.5 48.75 160.5 51.75L135.75 66C131.75 68.5 127.75 68.5 123.75 66L96 49.5 64.5 67.762 38.25 63.75Z" fill="#cfdda6"/><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L66 22.672 96 49.5 64.5 67.762 38.25 63.75Z" fill="#94b173"/><path d="M164.25 139.5C164.25 144.5 161.75 148.5 156.75 151.5L105 181.5C99 185 93 185 87 181.5L31.5 149.25C26.5 146.25 26.5 143.25 31.5 140.25L56.25 126C60.25 123.5 64.25 123.5 68.25 126L96 142.5 127.5 124.238 153.75 128.25Z" fill="#96c8e7"/><path d="M164.25 139.5C164.25 144.5 161.75 148.5 156.75 151.5L126 169.328 96 142.5 127.5 124.238 153.75 128.25Z" fill="#628aa5"/><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L40.273 37.59 155.25 104.023C161.25 107.477 164.25 112.664 164.25 119.586V139.5C164.25 144.5 161.75 148.5 156.75 151.5L151.727 154.41 36.75 87.977C30.75 84.523 27.75 79.336 27.75 72.414Z" fill="#eab66c"/></svg>Spatial<span>-RSI</span></a>
+    <div class="nav-links">
+      <a href="#video">Video</a>
+      <a href="#method">Method</a>
+      <a href="#simspace">SimSpace</a>
+      <a href="#cases">Cases</a>
+      <a href="#results">Results</a>
+      <a href="#failures">Failures</a>
+      <a href="#appendix">Appendix</a>
+      <a href="#questions">FAQ</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="paper-title">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <h1 class="title" id="paper-title"><span class="title-name"><svg class="title-logo" viewBox="27.75 7.875 136.5 176.25" aria-hidden="true" focusable="false"><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L87 10.5C93 7 99 7 105 10.5L160.5 42.75C165.5 45.75 165.5 48.75 160.5 51.75L135.75 66C131.75 68.5 127.75 68.5 123.75 66L96 49.5 64.5 67.762 38.25 63.75Z" fill="#cfdda6"/><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L66 22.672 96 49.5 64.5 67.762 38.25 63.75Z" fill="#94b173"/><path d="M164.25 139.5C164.25 144.5 161.75 148.5 156.75 151.5L105 181.5C99 185 93 185 87 181.5L31.5 149.25C26.5 146.25 26.5 143.25 31.5 140.25L56.25 126C60.25 123.5 64.25 123.5 68.25 126L96 142.5 127.5 124.238 153.75 128.25Z" fill="#96c8e7"/><path d="M164.25 139.5C164.25 144.5 161.75 148.5 156.75 151.5L126 169.328 96 142.5 127.5 124.238 153.75 128.25Z" fill="#628aa5"/><path d="M27.75 52.5C27.75 47.5 30.25 43.5 35.25 40.5L40.273 37.59 155.25 104.023C161.25 107.477 164.25 112.664 164.25 119.586V139.5C164.25 144.5 161.75 148.5 156.75 151.5L151.727 154.41 36.75 87.977C30.75 84.523 27.75 79.336 27.75 72.414Z" fill="#eab66c"/></svg>Spatial<span class="title-dash">-</span><span class="title-mark">RSI</span></span> <span class="title-sub">Recursive Harness Evolution for Agentic Spatial Reasoning</span></h1>
+    <p class="hero-lead">Spatial-RSI is a spatial harness that recursively evolves itself through <mark>geometric feedback</mark> from SimSpace, a simulator that maps the spatial structure of a query to abstract scenes.</p>
+    <p class="authors"><span>Yi Ge<sup>1*</sup></span><span>Junru Lin<sup>1*</sup></span><span>Yinyi Luo<sup>2</sup></span><span>Xirui Li<sup>1</sup></span><span>Zhaolong Su<sup>3</sup></span><span>Jia-Bin Huang<sup>1</sup></span><span>Heng Huang<sup>1</sup></span></p>
+    <p class="affiliations"><span><sup>1</sup>University of Maryland, College Park</span><span><sup>2</sup>Carnegie Mellon University</span><span><sup>3</sup>Cornell University</span></p>
+    <p class="author-note"><sup>*</sup>Equal contribution</p>
+    <div class="pills">
+      <a class="pill pill--primary" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Video</a>
+      <a class="pill" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" fill="currentColor"/></svg>BibTeX</a>
+      <span class="pill pill--soon" aria-disabled="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Paper <small>soon</small></span>
+      <a class="pill" href="https://github.com/EllenYiGe/Spatial-RSI" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/></svg>Code</a>
+    </div>
+  </div>
+</section>
+
+<section class="section highlights" id="highlights" aria-label="Highlights">
+  <div class="wrap">
+    <p class="kicker"><span>01</span>Highlights</p>
+    <div class="clip-row">
+      <article class="clip reveal">
+        <header class="clip-head">
+          <h2 class="clip-title">Benchmark Results</h2>
+          <p class="clip-lead">Spatial-RSI raises Gemma&#39;s average score from 51.0 to 67.4 and ranks first among spatial agents on each benchmark.</p>
+          <button type="button" class="clip-toggle" hidden>Pause</button>
+        </header>
+        <div class="clip-frame">
+          <canvas class="clip-canvas" data-clip="results" data-bg="img/release-preview/results.jpg" width="1280" height="720" role="img" aria-label="Animation. A radar chart of nine benchmarks is drawn one method at a time: MLLM-4D, Cosmos, Gemma-4-31B, pySpatial, SpatialClaw and then Spatial-RSI, which lies outside all others. Average score: MLLM-4D 38.8, Cosmos 39.6, Gemma-4-31B 51.0, pySpatial 52.4, SpatialClaw 62.3, Spatial-RSI 67.4."></canvas>
+          <noscript><video class="clip-video" controls muted loop playsinline preload="metadata" width="1280" height="720" poster="img/release-preview/results.jpg"><source src="img/release-preview/results.mp4" type="video/mp4"></video></noscript>
+        </div>
+      </article>
+      <article class="clip reveal">
+        <header class="clip-head">
+          <h2 class="clip-title">Execution Feedback vs. Geometric Feedback</h2>
+          <p class="clip-lead">An agent can correct a coding error with execution feedback and still confuse left and right. Spatial-RSI detects the reversal through geometric feedback from SimSpace.</p>
+          <button type="button" class="clip-toggle" hidden>Pause</button>
+        </header>
+        <div class="clip-frame">
+          <canvas class="clip-canvas" data-clip="comparison" data-bg="img/release-preview/comparison.jpg" width="1280" height="720" role="img" aria-label="Animation. Question: standing by the backpack and facing the shoes, where is the TV? Interactive tool use builds a 3D scene, locates the objects, faces the shoes and mixes up left and right. Its execution feedback flags only a code bug, it fixes code and answers left-back, which is wrong. Spatial-RSI starts from the same workflow. Its geometric feedback on simulated scenes exposes the left-right mix-up. It evolves the workflow so that the last step measures where the TV is, finds the TV 2.36 m right and 0.68 m back, and answers right-back, which is correct."></canvas>
+          <noscript><video class="clip-video" controls muted loop playsinline preload="metadata" width="1280" height="720" poster="img/release-preview/comparison.jpg"><source src="img/release-preview/comparison.mp4" type="video/mp4"></video></noscript>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section board" id="video">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>02</span>Overview</p>
+      <h2>Video</h2>
+    </div>
+    <div class="video-row reveal">
+      <div class="video-frame">
+        <video id="overview-video" controls playsinline preload="none" width="1920" height="1080" poster="img/video-c/poster-short.jpg?v=6" aria-label="Spatial-RSI overview video"><source src="img/video-c/spatial-rsi-overview.mp4?v=6" type="video/mp4"><p><a href="img/video-c/spatial-rsi-overview.mp4?v=6">Open the overview video</a>.</p></video>
+        <nav class="chapters" id="chapters" aria-label="Video chapters">
+          <ol>
+            <li><button type="button" class="part" data-t="0"><span class="at">0:00</span><b>Introduction</b></button></li>
+            <li><button type="button" class="part" data-t="34.708"><span class="at">0:34</span><b>SimSpace</b></button></li>
+            <li><button type="button" class="part" data-t="50.542"><span class="at">0:50</span><b>Method</b></button>
+              <ul class="subs">
+                <li><button type="button" data-t="50.542">Abstraction</button></li>
+                <li><button type="button" data-t="63.292">Conjecture</button></li>
+                <li><button type="button" data-t="71.333">Geometric Feedback</button></li>
+                <li><button type="button" data-t="79.667">Empirical Validation</button></li>
+                <li><button type="button" data-t="88.042">Recursion</button></li>
+              </ul>
+            </li>
+            <li><button type="button" class="part" data-t="94.25"><span class="at">1:34</span><b>Case Study</b></button></li>
+            <li><button type="button" class="part" data-t="106.708"><span class="at">1:46</span><b>Experiments</b></button>
+              <ul class="subs">
+                <li><button type="button" data-t="106.708">Benchmark Results</button></li>
+                <li><button type="button" data-t="117.208">Analysis and Insights</button></li>
+              </ul>
+            </li>
+            <li><button type="button" class="part" data-t="150.333"><span class="at">2:30</span><b>Conclusion</b></button></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>03</span>Spatial-RSI</p>
+      <h2>Method: Abstraction, Conjecture, Recursion</h2>
+      <p class="lead">Through abstraction, Spatial-RSI maps each query to a spatial problem it can test. Through conjecture, the harness treats every change to its workflow as a hypothesis and <mark>keeps the change after a test confirms it</mark>. Through recursion, experience accumulates as tested structure that later revisions build on.</p>
+    </div>
+    <div class="live reveal" data-live="method"></div>
+    <noscript><figure class="plain-figure"><img src="img/release-preview/overview.png" width="1700" height="762" loading="lazy" alt="Spatial-RSI pipeline connecting a question, spatial schema, solver, evolver, SimSpace, empirical validation, and memory."></figure></noscript>
+  </div>
+</section>
+
+<section class="section" id="simspace">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>04</span>SimSpace</p>
+      <h2>Representing Spatial Problems in SimSpace</h2>
+      <p class="lead">SimSpace builds simple scenes that pose the same spatial problem as a question and <mark>computes their answers from geometry</mark>. To distinguish errors in geometric reasoning from those in visual perception, we test the workflow in SimSpace.</p>
+    </div>
+    <p class="live-cap reveal"><span>Live</span>Ask the Scene. SimSpace creates manipulable scenes with known geometry and computes their reference answers.</p>
+    <div class="live reveal" data-live="ask"></div>
+    <p class="live-cap reveal"><span>Figures</span>SimSpace Scenes in the Paper</p>
+    <div class="reader reveal" id="simspace-reader" hidden>
+      <div class="seg" id="simspace-tabs" role="tablist" aria-label="SimSpace figures"></div>
+      <div id="simspace-panels"></div>
+    </div>
+    <noscript>
+      <figure class="plain-figure"><img src="img/release-preview/simspace.png" width="1700" height="690" loading="lazy" alt="Six example SimSpace scenes built from an input video, and a ring chart of the scene types."></figure>
+      <figure class="plain-figure"><img src="img/release-preview/simspace-scene-construction.png" width="2063" height="1379" loading="lazy" alt="Five input views of a bedroom, the scene state that SimSpace keeps for it, and six SimSpace scenes, one per class, each with its question, its computation and the computed answer."></figure>
+    </noscript>
+  </div>
+</section>
+
+<section class="section library" id="cases">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>05</span>Case Library</p>
+      <h2>Case Study: Evolving a Workflow with Geometric Feedback</h2>
+      <p class="lead">When execution feedback alone cannot reveal a spatial reasoning error, <mark>how does Spatial-RSI determine what to revise in its workflow?</mark></p>
+      <p class="lead legend"><span class="tag tag--revision">Revision Case</span>Each case shows the step that the evolver changed, the SimSpace scenes that tested the change, and the answer of the adopted workflow.</p>
+      <p class="lead legend"><span class="tag tag--error">Residual Error</span><a href="#failures">Failure Analysis</a></p>
+    </div>
+    <p class="live-cap reveal"><span>Live</span>Case Replay. A case runs step by step, with the program of each workflow and its output.</p>
+    <div class="live reveal" data-live="replay"></div>
+    <p class="live-cap reveal"><span>Library</span>All Case Studies</p>
+    <div class="filters" id="filters" hidden>
+      <div class="filter-row" role="group" aria-label="Filter by benchmark"><span class="filter-label">Benchmark</span><div class="chips" id="chips-bench"></div></div>
+      <div class="filter-row" role="group" aria-label="Filter by kind"><span class="filter-label">Kind</span><div class="chips" id="chips-kind"></div></div>
+      <p class="filter-count"><span class="filter-label">Shown</span><output id="filter-count" aria-live="polite"></output><button type="button" class="chip chip--reset" id="filter-reset" hidden>Reset</button></p>
+    </div>
+    <div class="lib-grid" id="lib-grid"></div>
+    <noscript>
+      <p class="lead">The step-by-step view needs JavaScript. The figure below shows two of the cases. Top: room area. Bottom: direction in a camera frame.</p>
+      <figure class="plain-figure"><img src="img/release-preview/paper-cases.png" width="2475" height="1368" loading="lazy" alt="Room-area and camera-frame direction case studies, showing the previous workflow, the revision, the SimSpace tests and the adopted workflow."></figure>
+    </noscript>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>06</span>Experiments</p>
+      <h2>Analysis and Insights</h2>
+      <p class="lead">Our further analysis of SimSpace and the self-evolving process shows that <mark>geometric feedback provides a solid foundation for harness self-improvement</mark> in agentic spatial reasoning.</p>
+    </div>
+    <ul class="big-row reveal" aria-label="Key numbers">
+      <li><strong>51.0 <i>→</i> 67.4</strong><span>Average score on nine benchmarks, from Gemma-4-31B without tools to Spatial-RSI</span></li>
+      <li><strong>+5.4</strong><span>points over Default, through geometric feedback from SimSpace and empirical validation</span></li>
+      <li><strong>+4.1</strong><span>points from adding geometric feedback to empirical validation</span></li>
+      <li><strong>26.7–55.5%</strong><span>fewer tokens per query than SpatialClaw</span></li>
+    </ul>
+    <div class="findings reveal">
+      <article class="finding">
+        <p class="finding-tag">Finding 1</p>
+        <p class="finding-text">Evolving the harness with geometric feedback yields <mark>a larger improvement in spatial reasoning</mark> than tailoring the initial workflow to each spatial schema.</p>
+        <p class="finding-proof">Replacing the general workflow with a pre-composed workflow for each spatial schema raises the score by <b>3.5</b> points. Spatial-RSI outperforms Default by <b>5.4</b> points.</p>
+      </article>
+      <article class="finding">
+        <p class="finding-tag">Finding 2</p>
+        <p class="finding-text">A spatial agent can improve its reasoning by <mark>testing its workflows in abstract scenes</mark> that capture the underlying spatial relations.</p>
+        <p class="finding-proof">Adding geometric feedback to empirical validation raises the score from <b>74.8 to 79.8</b> on MindCube and from <b>50.8 to 54.0</b> on VSI-U. The mean improvement is <b>4.1</b> points.</p>
+      </article>
+      <article class="finding">
+        <p class="finding-tag">Finding 3</p>
+        <p class="finding-text">Through accumulated experience, Spatial-RSI refines its workflows to <mark>adapt geometric measurements to new scenes</mark>, from selecting the appropriate reference frame to adjusting the measurement range.</p>
+        <p class="finding-proof">In a paired comparison, the adopted workflows outperform their default counterparts by <b>3.8</b> points.</p>
+      </article>
+    </div>
+    <div class="chart-grid">
+      <article class="chart chart--wide reveal">
+        <h3>Average Score of Spatial Agents on Nine Benchmarks</h3>
+        <p class="chart-sub">Score (%), Gemma-4-31B backbone</p>
+        <ul class="bars">
+          <li><span class="b-name">Gemma-4-31B</span><span class="b-track"><span class="b-bar" style="width:51.0%"></span></span><span class="b-val">51.0</span></li>
+          <li><span class="b-name">SpaceTools</span><span class="b-track"><span class="b-bar" style="width:47.6%"></span></span><span class="b-val">47.6</span></li>
+          <li><span class="b-name">Vantage</span><span class="b-track"><span class="b-bar" style="width:50.8%"></span></span><span class="b-val">50.8</span></li>
+          <li><span class="b-name">Think3D</span><span class="b-track"><span class="b-bar" style="width:51.2%"></span></span><span class="b-val">51.2</span></li>
+          <li><span class="b-name">pySpatial</span><span class="b-track"><span class="b-bar" style="width:52.4%"></span></span><span class="b-val">52.4</span></li>
+          <li><span class="b-name">GCA</span><span class="b-track"><span class="b-bar" style="width:55.8%"></span></span><span class="b-val">55.8</span></li>
+          <li><span class="b-name">SpatialClaw</span><span class="b-track"><span class="b-bar" style="width:62.3%"></span></span><span class="b-val">62.3</span></li>
+          <li class="ours"><span class="b-name">Spatial-RSI</span><span class="b-track"><span class="b-bar" style="width:67.4%"></span></span><span class="b-val">67.4</span></li>
+        </ul>
+      </article>
+
+      <article class="chart reveal">
+        <h3>From Tools to Evolved Workflows</h3>
+        <p class="chart-sub">Ablation, average score (%) on nine benchmarks</p>
+        <ul class="bars bars--named">
+          <li><span class="b-name">No-tool</span><span class="b-track"><span class="b-bar" style="width:51.0%"></span></span><span class="b-val">51.0</span></li>
+          <li><span class="b-name">+ Tools</span><span class="b-track"><span class="b-bar" style="width:58.6%"></span></span><span class="b-val">58.6</span></li>
+          <li><span class="b-name">Default <em class="delta">+3.5</em></span><span class="b-track"><span class="b-bar" style="width:62.1%"></span></span><span class="b-val">62.1</span></li>
+          <li><span class="b-name">Empirical Validation</span><span class="b-track"><span class="b-bar" style="width:63.4%"></span></span><span class="b-val">63.4</span></li>
+          <li><span class="b-name">Geometric Feedback</span><span class="b-track"><span class="b-bar" style="width:66.2%"></span></span><span class="b-val">66.2</span></li>
+          <li class="ours"><span class="b-name">Spatial-RSI <em class="delta">+5.4</em></span><span class="b-track"><span class="b-bar" style="width:67.5%"></span></span><span class="b-val">67.5</span></li>
+        </ul>
+        <p class="chart-note">+ Tools uses the general workflow, and Default a pre-composed workflow for each spatial schema. Spatial-RSI refines these workflows through geometric feedback from SimSpace and empirical validation. The main table reports its mean over three runs, 67.4.</p>
+      </article>
+
+      <article class="chart chart--wide reveal">
+        <h3>Geometric Feedback on Top of Empirical Validation</h3>
+        <ul class="bars bars--two">
+          <li class="bars-head"><span class="chart-sub">Score (%)</span><span class="chart-sub">MindCube</span><span class="chart-sub">VSI-U</span></li>
+          <li><span class="b-name">No-tool</span><span class="b-track"><span class="b-bar" style="width:58.3%"></span></span><span class="b-val">58.3</span><span class="b-track"><span class="b-bar" style="width:49.1%"></span></span><span class="b-val">49.1</span></li>
+          <li><span class="b-name">+ Tools</span><span class="b-track"><span class="b-bar" style="width:65.6%"></span></span><span class="b-val">65.6</span><span class="b-track"><span class="b-bar" style="width:50.2%"></span></span><span class="b-val">50.2</span></li>
+          <li><span class="b-name">Default</span><span class="b-track"><span class="b-bar" style="width:72.3%"></span></span><span class="b-val">72.3</span><span class="b-track"><span class="b-bar" style="width:50.5%"></span></span><span class="b-val">50.5</span></li>
+          <li><span class="b-name">Empirical Validation</span><span class="b-track"><span class="b-bar" style="width:74.8%"></span></span><span class="b-val">74.8</span><span class="b-track"><span class="b-bar" style="width:50.8%"></span></span><span class="b-val">50.8</span></li>
+          <li><span class="b-name">Geometric Feedback</span><span class="b-track"><span class="b-bar" style="width:77.1%"></span></span><span class="b-val">77.1</span><span class="b-track"><span class="b-bar" style="width:52.3%"></span></span><span class="b-val">52.3</span></li>
+          <li class="ours"><span class="b-name">Spatial-RSI</span><span class="b-track"><span class="b-bar" style="width:79.8%"></span></span><span class="b-val">79.8</span><span class="b-track"><span class="b-bar" style="width:54.0%"></span></span><span class="b-val">54.0</span></li>
+        </ul>
+        <p class="chart-note">Empirical validation also improves the average score by 1.3 points. Its effect, however, varies by question type.</p>
+      </article>
+
+      <article class="chart reveal">
+        <h3>Fewer Model Calls, Fewer Tokens</h3>
+        <p class="chart-sub">LLM calls per query on ViewSpatial</p>
+        <ul class="bars">
+          <li><span class="b-name">SpatialClaw</span><span class="b-track"><span class="b-bar" style="width:76.25%"></span></span><span class="b-val">6.1</span></li>
+          <li class="ours"><span class="b-name">Spatial-RSI</span><span class="b-track"><span class="b-bar" style="width:35.0%"></span></span><span class="b-val">2.8</span></li>
+        </ul>
+        <p class="chart-note"><b>Spatial-RSI uses 26.7% to 55.5% fewer tokens per query than SpatialClaw.</b> The savings come primarily from fewer model calls. On ViewSpatial both use a similar number of tokens per call. The largest reduction occurs on VSI-U, approximately 100K tokens per query.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="failures">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>07</span>Errors</p>
+      <h2>Failure Analysis</h2>
+      <p class="lead">Two model annotators labeled a stratified sample of 120 incorrect answers independently (Cohen's κ = 0.84), and an adjudicator resolved their disagreements. <mark>An estimated 57.9% of the errors come from perception</mark> and 31.5% from the program.</p>
+    </div>
+    <div class="chart-grid">
+      <article class="chart chart--wide reveal">
+        <h3>Error Sources</h3>
+        <p class="chart-sub">Share in percent, 0 to 100</p>
+        <ul class="bars bars--big">
+          <li><span class="b-name">Perception Error</span><span class="b-track"><span class="b-bar" style="width:57.9%"></span></span><span class="b-val">57.9%</span></li>
+          <li><span class="b-name">Program Error</span><span class="b-track"><span class="b-bar" style="width:31.5%"></span></span><span class="b-val">31.5%</span></li>
+          <li><span class="b-name">Execution Error</span><span class="b-track"><span class="b-bar" style="width:6.9%"></span></span><span class="b-val">6.9%</span></li>
+          <li><span class="b-name">Response Error</span><span class="b-track"><span class="b-bar" style="width:3.7%"></span></span><span class="b-val">3.7%</span></li>
+        </ul>
+        <p class="chart-note">Shares are estimated from the 120 labeled answers.</p>
+      </article>
+      <article class="chart chart--note reveal">
+        <h3>What Each Source Means</h3>
+        <ul class="points">
+          <li><b>Perception Error.</b> The scene is perceived incorrectly.</li>
+          <li><b>Program Error.</b> The program computes the wrong quantity.</li>
+          <li><b>Execution Error.</b> No program result reaches the answer.</li>
+          <li><b>Response Error.</b> The answer departs from the program result.</li>
+        </ul>
+        <p class="chart-note">In the perception example below, the solver overlooks the part of a table behind a pillar and underestimates its length.</p>
+      </article>
+    </div>
+    <p class="lead lead--after reveal">One incorrect answer for each of three error sources. Each example reads from left to right: the input, the workflow with the step at fault in red, the measurement, and the answer.</p>
+    <div class="tickets" id="error-links" hidden></div>
+    <noscript><figure class="plain-figure"><img src="img/release-preview/residual-errors.png" width="2063" height="1345" loading="lazy" alt="Three incorrect answers, one per row: a perception error, a program error and a response error. Each row shows the question, the workflow with the step at fault, and the measurement."></figure></noscript>
+  </div>
+</section>
+
+<section class="section" id="appendix">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>08</span>Appendix</p>
+      <h2>Case Studies of Workflow Evolution</h2>
+      <p class="lead">A workflow can improve by adding a missing comparison or removing an unnecessary computation. The following cases show the scenes that SimSpace builds for one query, how revisions add, remove, or replace steps, the errors that remain, and a comparison with spatial agents.</p>
+    </div>
+    <div data-appendix-flows></div>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="wrap qa-layout">
+    <div class="head reveal">
+      <p class="kicker"><span>09</span>Questions</p>
+      <h2>FAQ</h2>
+    </div>
+    <div class="qa reveal">
+      <details open><summary>What is fixed and what evolves?</summary><p>The backbone model and the tools are fixed. The parameters of the model do not change. The workflow of each spatial schema evolves. The evolver edits its instructions, for example by adding a step or changing a coordinate convention. An adopted workflow serves the later questions of its schema.</p></details>
+      <details><summary>Does the harness use the answers of the evaluation questions?</summary><p>No. Geometric feedback uses SimSpace scenes, and their answers are computed from the scene state. Empirical validation uses labeled validation queries from the same benchmark or from datasets with compatible question templates. These queries are held apart from the evaluation queries. Evaluation answers and traces stay outside persistent memory.</p></details>
+      <details><summary>When is a revision adopted?</summary><p>Three conditions must hold. The revision answers every tested scene that the default or the current workflow answered correctly. On the validation queries it beats the default workflow by at least two net wins. It has no net loss against the current workflow. The validation subset has up to ten queries, the same for each revision of the schema.</p></details>
+      <details><summary>What if an adopted workflow turns out worse later?</summary><p>Adoption draws on a small validation subset. After an adopted workflow has served more inputs, the harness repeats empirical validation on fresh queries. It restores the default workflow when the comparison favors the default by the specified margin.</p></details>
+      <details><summary>Why are both tests used?</summary><p>Geometric feedback tests the rule of a workflow on scenes with known geometry. On real images and videos the tools estimate the geometry, so empirical validation tests the workflow with perception included. In the ablation, adding geometric feedback to empirical validation raises the average score by 4.1 points.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker"><span>10</span>Cite</p>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib reveal">
+      <button type="button" id="bibtex-copy">Copy</button>
+<pre id="bibtex-text">@misc{ge2026spatialrsi,
+  title  = {Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning},
+  author = {Ge, Yi and Lin, Junru and Luo, Yinyi and Li, Xirui and
+            Su, Zhaolong and Huang, Jia-Bin and Huang, Heng},
+  year   = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="footer-mark" aria-hidden="true">Spatial-RSI</p>
+    <p class="footer-sub">Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#video">Video</a>
+      <a href="#method">Method</a>
+      <a href="#simspace">SimSpace</a>
+      <a href="#cases">Cases</a>
+      <a href="#results">Results</a>
+      <a href="#failures">Failures</a>
+      <a href="#appendix">Appendix</a>
+      <a href="#questions">FAQ</a>
+      <a href="#bibtex">BibTeX</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title" tabindex="-1">
+  <header class="viewer-head">
+    <div class="viewer-tags" id="viewer-tags"></div>
+    <h2 id="viewer-title"></h2>
+    <div class="viewer-tools">
+      <button type="button" class="icon-btn" id="viewer-case-prev" aria-label="Previous case"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+      <span class="viewer-count" id="viewer-count"></span>
+      <button type="button" class="icon-btn" id="viewer-case-next" aria-label="Next case"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      <button type="button" class="icon-btn icon-btn--ink" id="viewer-close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="viewer-body" id="viewer-body"></div>
+  <footer class="viewer-foot">
+    <button type="button" class="btn" id="viewer-prev">Previous</button>
+    <ol class="viewer-dots" id="viewer-dots" aria-label="Steps"></ol>
+    <p class="viewer-step" id="viewer-step" aria-live="polite"></p>
+    <button type="button" class="btn btn--primary" id="viewer-next">Next</button>
+  </footer>
+</dialog>
+
+</body>
+</html>

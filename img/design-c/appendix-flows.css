@@ -1,0 +1,110 @@
+.af {
+  --af-ink: #1b1f24;
+  --af-ink2: #3a3f47;
+  --af-mut: #5f6672;
+  --af-grey: #7b818c;
+  --af-rim: #d6d9de;
+  --af-sheet: #ffffff;
+  --af-box: #f8f9fa;
+  --af-evo: #b9791a;
+  --af-evo-band: #fbf1df;
+  --af-evo-ink: #6b4a12;
+  --af-add: #c4521a;
+  --af-add-rim: #e2a98f;
+  --af-new: #fbdcc8;
+  --af-old: #e3e7ec;
+  --af-fail: #c8372a;
+  --af-fail-band: #fce8e5;
+  --af-sim-band: #eef3f9;
+  --af-sim-ink: #24476b;
+  --af-out-band: #eceef2;
+  --af-yes: #23784a;
+  --af-sans: var(--af-font, Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  --af-code: var(--af-mono, "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+  color: var(--af-ink);
+  font-family: var(--af-sans);
+  text-align: left;
+}
+.af *, .af *::before, .af *::after { box-sizing: border-box; }
+.af-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.af-tab {
+  appearance: none; border: 1px solid var(--af-tab-rim, var(--af-rim)); background: var(--af-tab-bg, var(--af-sheet)); color: var(--af-tab-ink, var(--af-ink2));
+  font: 600 13px/1.25 var(--af-sans); padding: 9px 14px; border-radius: 999px; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.af-tab:hover { border-color: var(--af-tab-hover, var(--af-grey)); }
+.af-tab[aria-selected="true"] { background: var(--af-tab-on, var(--af-ink)); border-color: var(--af-tab-on, var(--af-ink)); color: var(--af-tab-on-ink, #fff); }
+.af-tab:focus-visible { outline: 2px solid var(--af-accent, var(--af-add)); outline-offset: 2px; }
+.af-panel {
+  background: var(--af-sheet); border: var(--af-panel-border, 1px solid var(--af-rim)); border-radius: var(--af-panel-radius, 16px);
+  padding: 22px 26px 26px; box-shadow: var(--af-panel-shadow, 0 1px 2px rgba(20, 24, 31, .04), 0 12px 32px -18px rgba(20, 24, 31, .22));
+}
+.af-part { margin: 26px 0 6px; font: 700 15px/1.3 var(--af-sans); color: var(--af-ink); }
+.af-part:first-child { margin-top: 0; }
+.af-cap { margin: 0 0 16px; max-width: 78ch; font: 400 15px/1.6 var(--af-sans); color: var(--af-ink2); }
+.af-flow + .af-cap { margin-top: 26px; }
+.af-flow { position: relative; display: grid; gap: 12px; max-width: 900px; }
+.af-card {
+  position: relative; background: var(--af-box); border: 1px solid var(--af-rim); border-left: 3px solid var(--af-grey);
+  border-radius: 10px; padding: 12px 16px 14px; min-width: 0;
+}
+.af-card.af-open { border-left-color: var(--af-rim); }
+.af-card.af-evo { background: var(--af-evo-band); border-color: #ecd9b4; border-left-color: var(--af-evo); }
+.af-card.af-adopted { border-color: var(--af-add-rim); border-left-color: var(--af-add); background: #fffdfb; }
+.af-card.af-fail { border-left-color: var(--af-fail); }
+.af-card-t { margin: 0 0 8px; font: italic 700 14px/1.3 var(--af-sans); color: var(--af-grey); letter-spacing: 0; }
+.af-evo > .af-card-t { color: var(--af-evo); }
+.af-adopted > .af-card-t { color: var(--af-add); }
+.af-fail > .af-card-t { color: var(--af-fail); }
+.af-step { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 5px; font: 700 14px/1.35 var(--af-sans); color: var(--af-ink2); }
+.af-card-t + .af-step, .af-card > .af-step:first-child { margin-top: 2px; }
+.af-step-n { flex: none; color: var(--af-ink2); font-weight: 700; }
+.af-step-add .af-step-n, .af-step-swap .af-step-n { color: var(--af-add); }
+.af-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 10px; align-items: start; margin: 3px 0; }
+.af-label { padding-top: 6px; font: 600 10px/1.3 var(--af-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--af-grey); }
+.af-code, .af-out, .af-sim {
+  margin: 0; padding: 4px 0; min-width: 0; overflow-x: auto; font: 400 12.5px/1.55 var(--af-code); color: #2b2f36;
+  white-space: pre; tab-size: 4; background: none; border: 0; border-radius: 0;
+}
+.af-code .af-l, .af-out .af-l, .af-sim .af-l { display: block; padding: 0 8px; min-height: 1.55em; width: max-content; min-width: 100%; }
+.af-code .af-new { background: var(--af-new); }
+.af-code .af-old { background: var(--af-old); }
+.af-code .af-fail { background: var(--af-fail-band); }
+.af-out { background: var(--af-out-band); color: var(--af-ink2); border-radius: 6px; padding: 5px 0; }
+.af-sim { background: var(--af-sim-band); color: var(--af-sim-ink); border-radius: 6px; padding: 5px 0; }
+.af-out, .af-sim { white-space: pre-wrap; overflow-wrap: anywhere; }
+.af-out .af-l, .af-sim .af-l { width: auto; }
+.af-reason, .af-plain, .af-evo { margin: 2px 0; font: italic 400 14.5px/1.55 var(--af-serif, Georgia, "Times New Roman", serif); color: var(--af-mut); }
+.af-plain { font-style: normal; color: var(--af-ink); }
+p.af-evo { color: var(--af-evo-ink); }
+.af-ans { margin: 8px 0 0; font: 700 14px/1.4 var(--af-sans); color: var(--af-ink); }
+.af-gap { height: 4px; }
+.af-y { color: var(--af-yes); font-weight: 700; }
+.af-n { color: var(--af-fail); font-weight: 700; }
+.t-call { color: #2f5da8; }
+.t-str { color: #5b8a3c; }
+.t-num { color: #9a5b13; }
+.t-kw { color: #6c5b9e; }
+.t-old { color: #6d737d; }
+.t-ell { color: #9aa0a8; }
+.af-listing { overflow-x: auto; font: 400 12.5px/1.55 var(--af-code); color: #2b2f36; padding: 2px 0; }
+.af-lrow { display: grid; grid-template-columns: 40px 18px max-content; align-items: baseline; white-space: pre; min-height: 1.55em; }
+.af-ln { text-align: right; padding-right: 6px; font: 500 11px/1.55 var(--af-sans); color: var(--af-grey); }
+.af-mk { font: 700 12.5px/1.55 var(--af-sans); color: var(--af-add); }
+.af-lsub { margin: 9px 0 2px 58px; font: 600 12px/1.4 var(--af-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--af-add); }
+.af-listing > .af-lsub:first-child { margin-top: 2px; }
+@media (max-width: 720px) {
+  .af-panel { padding: 16px 14px 18px; border-radius: 12px; }
+  .af-tab { font-size: 12px; padding: 8px 11px; }
+  .af-card { padding: 10px 12px 12px; }
+  .af-row { grid-template-columns: minmax(0, 1fr); }
+  .af-label { padding-top: 4px; }
+  .af-row-bare > .af-label { display: none; }
+  .af-code, .af-out, .af-sim, .af-listing { font-size: 11.5px; }
+  .af-cap { font-size: 14.5px; }
+  .af-lrow { grid-template-columns: 30px 14px max-content; }
+  .af-lsub { margin-left: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .af-tab { transition: none; } }
+.af-fig { margin: 0; max-width: 900px; }
+.af-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--af-rim); border-radius: 10px; background: #fff; }
