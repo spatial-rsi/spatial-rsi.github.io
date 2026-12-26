@@ -373,3 +373,31 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
   .duo-case .stage-count { white-space: nowrap; }
 }
 .viewer-stage .stage { display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; rotate: none; cursor: auto; }
+/* ---------- the column and the hero follow the window: 15 % of blank at each side from 1406 px on, never a full window ----------
+   --k is the column as a share of its full 1140 px (984 px at the least): the hero box, the name and the lines beside it scale with it. */
+@supports (width: calc(1px * tan(atan2(70vw, 1140px)))) {
+  @media (min-width: 1160px) {
+    :root { --k: clamp(.8632, tan(atan2(70vw, 1140px)), 1); }
+    .wrap { width: min(calc(1140px * var(--k)), calc(100% - 128px)); }
+    .hero[data-hero="duo"] { --sw: calc(.8 * var(--k)); }
+    .show--duo { --bleed: 24px; }
+    .title-name { font-size: calc(140px * var(--k)); }
+    .title-sub { font-size: calc(40px * var(--k)); }
+    .hero-lead { font-size: max(15.5px, calc(17.5px * var(--k))); }
+    .authors { font-size: max(15.5px, calc(17.5px * var(--k))); }
+  }
+  @media (min-width: 1160px) and (max-width: 1628px) {
+    .hero[data-hero="duo"] .pills { gap: 8px; }
+    .hero[data-hero="duo"] .pill { gap: 7px; padding: 0 13px 0 11px; font-size: 14.5px; }
+  }
+  @media (min-width: 1160px) {
+    #video .chapters { padding: 7px calc(6px * var(--k)); }
+    #video .chapters ol { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+    #video .chapters ol > li { padding: 0 calc(6px * var(--k)); border-left: 1px solid var(--rule); }
+    #video .chapters ol > li:first-child { border-left: 0; }
+    #video .chapters .part { gap: calc(8px * var(--k)); padding: 5px calc(8px * var(--k)); font-size: calc(16px * var(--k)); }
+    #video .chapters .at { font-size: max(10.5px, calc(11.5px * var(--k))); }
+    #video .subs { gap: calc(4px * var(--k)); padding-left: calc(8px * var(--k)); }
+    #video .subs button { height: calc(22px * var(--k)); padding: 0 calc(8px * var(--k)); font-size: max(10.5px, calc(11.5px * var(--k))); }
+  }
+}
