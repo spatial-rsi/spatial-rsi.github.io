@@ -455,3 +455,8 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
 .nav.is-away { translate: 0 -78px; opacity: 0; }
 .nav.is-away .nav-capsule { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
+
+/* ---------- a paragraph fills its row before it wraps ----------
+   The lead of a section, the caption of an appendix panel and the text of a figure step run the full width of their
+   column: app.css and appendix-flows.css end them at a count of characters. */
+main .lead, main .lead--after, main .af-cap, main .walk-text { max-width: none; }
