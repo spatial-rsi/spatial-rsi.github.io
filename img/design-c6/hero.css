@@ -401,3 +401,50 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
     #video .subs button { height: calc(22px * var(--k)); padding: 0 calc(8px * var(--k)); font-size: max(10.5px, calc(11.5px * var(--k))); }
   }
 }
+
+/* ---------- the case dialog: layers, and one column on a small screen ----------
+   Head and foot lie above the body, and the figure above the list of steps, whatever is drawn inside them.
+   On a small screen (app.js names the same condition as oneColumn) the body is one column that scrolls: every step is
+   open and shows its part of the figure at the width of the screen. */
+.viewer-head, .viewer-foot { position: relative; z-index: 3; }
+.viewer-body { position: relative; z-index: 1; isolation: isolate; }
+.viewer-stage { z-index: 2; }
+.viewer-panel { position: relative; z-index: 1; isolation: isolate; }
+.v-crop, .v-tiles, .agent-note { display: none; }
+@media (max-width: 720px), (max-height: 520px) and (max-width: 960px) {
+  .viewer { --crop-h: max(100vh - 190px, 340px); width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; }
+  .viewer-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .viewer-stage { display: none; }
+  .viewer-panel { gap: 14px; min-height: auto; padding: 16px 14px 26px; overflow: visible; }
+  .viewer .stamp { rotate: none; }
+  .v-step-head { padding: 11px 12px; }
+  .v-step-body { gap: 12px; padding: 0 12px 14px; }
+  .v-crop { display: block; width: min(100%, calc(var(--bw) * 1px), calc(var(--crop-h) * var(--bw) / var(--bh))); aspect-ratio: var(--bw) / var(--bh); margin-inline: auto; border-radius: 8px; background-color: #fff; background-repeat: no-repeat; box-shadow: 0 0 0 1.5px var(--rule); }
+  .v-tiles { --crop-h: 200px; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); align-items: start; justify-items: center; gap: 8px; }
+  .duel-agents { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-inline: 0; padding: 0; overflow: visible; }
+  .agent { width: auto; }
+  .agent-note { display: block; padding: 12px 14px 0; }
+  .agent-shot { width: min(100%, calc(var(--bw) * 1px), calc(var(--crop-h) * var(--bw) / var(--bh))); margin: 12px auto 14px; }
+  .duel-agents.has-current .agent:not(.is-current) { opacity: 1; }
+  .duel-note { min-height: 0; font-size: 16px; }
+  @supports (height: 100dvh) {
+    .viewer { --crop-h: max(100dvh - 190px, 340px); }
+  }
+}
+
+/* On the narrowest phones the foot of the dialog holds its two buttons and six dots in one row of the window. */
+@media (max-width: 380px) {
+  .viewer-foot { gap: 8px; padding: 10px; }
+  .viewer-foot .btn { padding: 0 13px; }
+  .viewer-dots { gap: 4px; margin-left: 2px; }
+  .viewer-dots button { width: 10px; height: 10px; }
+  .viewer-dots button[aria-current="step"] { width: 20px; }
+}
+
+/* ---------- the menu bar leaves while the page scrolls down ----------
+   It returns when the page scrolls up, at the top of the page, when the pointer comes to the upper edge of the window,
+   and when one of its links takes the keyboard focus (app.js, navigation). */
+.nav { transition: translate .32s var(--ease), opacity .25s; }
+.nav.is-away { translate: 0 -78px; opacity: 0; }
+.nav.is-away .nav-capsule { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }

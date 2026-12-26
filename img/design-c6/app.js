@@ -8,6 +8,9 @@
   const extra = window.SUPPLEMENT_EXTRA || {};
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const phone = window.matchMedia('(max-width: 720px)');
+  /* A small screen, upright or on its side, reads a case as one column (see the case viewer). hero.css names the
+     same condition. */
+  const oneColumn = window.matchMedia('(max-width: 720px), (max-height: 520px) and (max-width: 960px)');
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -83,6 +86,16 @@
     nearby.observe(node);
   }
   const cropLater = (node, figure, box) => whenNear(node, () => crop(node, figure, box));
+  /* The part `box` of a figure as a picture of its own, in the shape of the box. Its style gives it a size. */
+  function figurePart(figure, box, label) {
+    const node = el('div', 'v-crop');
+    node.style.setProperty('--bw', box[2] - box[0]);
+    node.style.setProperty('--bh', box[3] - box[1]);
+    node.setAttribute('role', 'img');
+    node.setAttribute('aria-label', label);
+    cropLater(node, figure, box);
+    return node;
+  }
   /* The largest part of `box` that has the shape `aspect` (width / height); fx and fy place it inside the box. */
   function fit(box, aspect, fx = 0.5, fy = 0.5) {
     const [x0, y0, x1, y1] = box, w = x1 - x0, h = y1 - y0;
@@ -145,8 +158,23 @@
   let openCase = () => {};
   let closeCase = () => {};
 
-  /* ---------- navigation: mark the link of the section in view ---------- */
+  /* ---------- navigation: the bar leaves on the way down; mark the link of the section in view ---------- */
   function navigation() {
+    const bar = $('.nav');
+    if (bar) {
+      // the bar returns when the page scrolls up, at the top of the page, when the pointer comes to the upper edge
+      // of the window, and when one of its links takes the keyboard focus
+      let last = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY, step = y - last;
+        if (y < 120) bar.classList.remove('is-away');
+        else if (step > 4) bar.classList.add('is-away');
+        else if (step < -4) bar.classList.remove('is-away');
+        if (Math.abs(step) > 4) last = y;
+      }, {passive: true});
+      window.addEventListener('mousemove', event => { if (event.clientY < 70) bar.classList.remove('is-away'); }, {passive: true});
+      bar.addEventListener('focusin', () => bar.classList.remove('is-away'));
+    }
     const strip = $('.nav-links');
     if (!strip || !('IntersectionObserver' in window)) return;
     const links = new Map($$('a', strip).map(link => [link.getAttribute('href').slice(1), link]));
@@ -1054,11 +1082,57 @@
     const tags = $('#viewer-tags'), title = $('#viewer-title'), count = $('#viewer-count'), body = $('#viewer-body');
     const dots = $('#viewer-dots'), label = $('#viewer-step'), prev = $('#viewer-prev'), next = $('#viewer-next');
     const casePrev = $('#viewer-case-prev'), caseNext = $('#viewer-case-next');
-    const view = {item: null, steps: [], step: 0, stage: null, paint: null};
+    const view = {item: null, steps: [], step: 0, stage: null, paint: null, track: null};
     const pool = () => {
       const shown = library.filter(item => matches(item, state));
       return shown.includes(view.item) ? shown : library;
     };
+
+    /* On a small screen the body of the dialog is one column that scrolls, with every step open and its part of the
+       figure at the width of the screen. The dialog brings a step to the top of the body, and a scroll by hand names
+       the step that is being read. */
+    let seeking = false, settle = 0, ticking = false;
+    function seek(node, glide) {
+      const top = node ? node.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8 : 0;
+      seeking = true;
+      clearTimeout(settle);
+      settle = setTimeout(() => { seeking = false; }, 400);
+      body.scrollTo({top, behavior: glide && !still.matches ? 'smooth' : 'auto'});
+    }
+    /* The last of the nodes whose top has passed a line in the upper part of the body, or -1; the last node at the end. */
+    function reading(nodes) {
+      const line = body.getBoundingClientRect().top + body.clientHeight * 0.3;
+      let at = -1;
+      nodes.forEach((node, i) => { if (node.getBoundingClientRect().top <= line) at = i; });
+      return body.scrollTop + body.clientHeight >= body.scrollHeight - 4 ? nodes.length - 1 : at;
+    }
+    body.addEventListener('scroll', () => {
+      if (seeking) {   // the scroll that the dialog started: wait until it rests
+        clearTimeout(settle);
+        settle = setTimeout(() => { seeking = false; }, 160);
+        return;
+      }
+      if (ticking || !view.track || !oneColumn.matches) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (seeking || !view.track || !oneColumn.matches) return;
+        const step = view.track();
+        if (step === view.step) return;
+        view.step = state.step = step;
+        paint(true, false);
+        writeHash();
+      });
+    }, {passive: true});
+    /* The pictures of the question side by side: the first picture of the one-column form. */
+    function inputTiles(item) {
+      const tiles = (INPUTS[item.id] && INPUTS[item.id].tiles) || [inputBox(item)];
+      const strip = el('div', 'v-tiles');
+      const lying = tiles.every(tile => tile[2] - tile[0] > (tile[3] - tile[1]) * 1.25);
+      strip.style.setProperty('--n', Math.min(tiles.length, lying ? 2 : 4));
+      tiles.forEach((tile, i) => strip.append(figurePart(item.figure, tile, `Input view ${i + 1}`)));
+      return strip;
+    }
 
     function questionBlock(item) {
       const block = el('div', 'v-question'), reference = el('p', 'v-ref');
@@ -1091,6 +1165,7 @@
         head.append(el('span', 'n', String(i)), el('span', 'l', step.label));
         if (step.result && step.result.ok !== undefined) head.append(stamp(step.result.ok));
         head.addEventListener('click', () => go(i));
+        if (i === 0) more.append(inputTiles(item)); else if (boxOf(step)) more.append(figurePart(item.figure, boxOf(step), step.label));
         more.append(el('p', 'v-text', step.text));
         if (step.result) more.append(resultLine(step.result));
         if (step.stat) {
@@ -1106,13 +1181,14 @@
       body.append(frame, panel);
       view.stage = createStage(stageNode, item.figure, item.row, true);
       const options = $$('.v-options li', panel);
-      view.paint = glide => {
-        const step = view.steps[view.step];
+      view.track = () => Math.max(0, reading(rows));
+      view.paint = (glide, follow = true) => {
+        const step = view.steps[view.step], flat = oneColumn.matches;
         rows.forEach((row, i) => {
           row.classList.toggle('is-current', i === view.step);
           row.classList.toggle('is-done', i < view.step);
-          row.firstChild.setAttribute('aria-expanded', String(i === view.step));
-          row.lastChild.hidden = i !== view.step;
+          row.firstChild.setAttribute('aria-expanded', String(flat || i === view.step));
+          row.lastChild.hidden = !flat && i !== view.step;
         });
         // the answer of the step on the option list: crossed when wrong, filled when right
         const answer = step.result && /^Answer: ([A-Z])\b/.exec(step.result.text);
@@ -1122,7 +1198,9 @@
           option.classList.toggle('is-bad', hit && step.result.ok === false);
         });
         view.stage.show(boxOf(step), glide);
-        if (view.step) rows[view.step].scrollIntoView({block: 'nearest'}); else panel.scrollTop = 0;
+        if (flat) {
+          if (follow) seek(view.step ? rows[view.step] : null, glide);
+        } else if (view.step) rows[view.step].scrollIntoView({block: 'nearest'}); else panel.scrollTop = 0;
       };
     }
     function buildDuel(item) {
@@ -1143,22 +1221,28 @@
         if (step.result) head.append(resultLine(step.result, 'result', 'span'));
         head.addEventListener('click', () => go(view.step === i + 1 ? 0 : i + 1));
         shot.style.aspectRatio = `${parts[i][2] - parts[i][0]} / ${parts[i][3] - parts[i][1]}`;
+        shot.style.setProperty('--bw', parts[i][2] - parts[i][0]);
+        shot.style.setProperty('--bh', parts[i][3] - parts[i][1]);
         agent.style.setProperty('--w', parts[i][2] - parts[i][0]);
         shot.setAttribute('role', 'img');
         shot.setAttribute('aria-label', step.label);
         crop(shot, item.figure, parts[i]);
-        agent.append(head, shot);
+        agent.append(head, el('p', 'v-text agent-note', step.text), shot);   // the note is shown in the one-column form
         agents.append(agent);
         return agent;
       });
       sheet.append(top, note, agents);
       body.append(sheet);
-      view.paint = () => {
-        note.textContent = view.steps[view.step].text;
+      view.track = () => reading(cards) + 1;
+      view.paint = (glide, follow = true) => {
+        const flat = oneColumn.matches;
+        note.textContent = view.steps[flat ? 0 : view.step].text;   // in one column each agent carries its own text
         agents.classList.toggle('has-current', view.step > 0);
         cards.forEach((agent, i) => agent.classList.toggle('is-current', i + 1 === view.step));
-        // in a row that scrolls sideways the current agent comes to the start of the row
-        if (!fits()) agents.scrollLeft = view.step > 0 ? cards[view.step - 1].offsetLeft - parseFloat(getComputedStyle(agents).paddingLeft) : 0;
+        if (flat) {
+          if (follow) seek(view.step ? cards[view.step - 1] : null, glide);
+          // in a row that scrolls sideways the current agent comes to the start of the row
+        } else if (!fits()) agents.scrollLeft = view.step > 0 ? cards[view.step - 1].offsetLeft - parseFloat(getComputedStyle(agents).paddingLeft) : 0;
       };
     }
     function render() {
@@ -1182,9 +1266,9 @@
         return entry;
       }));
     }
-    function paint(glide) {
+    function paint(glide, follow) {
       const last = view.steps.length - 1, list = pool();
-      view.paint(glide);
+      view.paint(glide, follow);
       $$('button', dots).forEach((dot, i) => { if (i === view.step) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current'); });
       label.textContent = view.step ? `Step ${view.step} of ${last}` : view.steps[0].label;
       prev.disabled = view.step === 0;
@@ -1235,12 +1319,15 @@
     dialog.addEventListener('close', () => {
       root.classList.remove('is-locked');
       if (view.stage) view.stage.destroy();
-      Object.assign(view, {item: null, steps: [], step: 0, stage: null, paint: null});
+      Object.assign(view, {item: null, steps: [], step: 0, stage: null, paint: null, track: null});
       state.id = '';
       state.step = 0;
       body.replaceChildren();
       if (location.hash.includes('case=')) writeHash();
     });
+    // the screen turns, or the window crosses the width of the one-column form: the open case is laid out again
+    const relay = () => { if (view.item) paint(false); };
+    if (oneColumn.addEventListener) oneColumn.addEventListener('change', relay); else if (oneColumn.addListener) oneColumn.addListener(relay);
   }
 
   /* ---------- the address: #case=<id>&step=<n>, and the filters as #bench=<name>&kind=<kind> ---------- */
