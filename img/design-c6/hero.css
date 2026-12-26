@@ -372,7 +372,14 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
   .duo-case .stage-head { flex-wrap: wrap; }
   .duo-case .stage-count { white-space: nowrap; }
 }
-.viewer-stage .stage { display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; rotate: none; cursor: auto; }
+/* The rule of the case card above is written for .stage. A figure that is read part by part uses the same class name: it
+   stays a plain upright panel, in the case dialog and in the SimSpace section. */
+.viewer-stage .stage, .walk-figure .stage { display: block; min-height: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; rotate: none; cursor: auto; }
+/* Beside the room the case card is narrow: its head holds the two tags, and the row of pictures under the card shows
+   which of the cases is open. */
+@media (min-width: 1160px) {
+  .duo-case .stage-count { display: none; }
+}
 /* ---------- the column and the hero follow the window: 15 % of blank at each side from 1406 px on, never a full window ----------
    --k is the column as a share of its full 1140 px (984 px at the least): the hero box, the name and the lines beside it scale with it. */
 @supports (width: calc(1px * tan(atan2(70vw, 1140px)))) {
