@@ -462,3 +462,10 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
 main .lead, main .lead--after, main .af-cap, main .walk-text { max-width: none; }
 /* A line of these texts ends where the next word no longer fits: no word moves down to keep the last line long. */
 main .lead, main .live-cap { text-wrap: wrap; }
+
+/* ---------- a section title takes one line ----------
+   app.css sets the section titles at up to 70px, where the long ones take two lines. At this size each of the nine
+   titles fits one line of the column on a laptop, with room to spare for a browser that sets the type a little wider.
+   The two card titles of the highlights follow one step below. The hero keeps its sizes. */
+.section h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.04; letter-spacing: -.035em; }
+.section .clip-title { font-size: clamp(20px, 1.75vw, 25px); }
