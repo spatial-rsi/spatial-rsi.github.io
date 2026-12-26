@@ -460,3 +460,5 @@ html { --section-pad: clamp(50px, 4.6vw, 66px); scroll-padding-top: calc(var(--s
    The lead of a section, the caption of an appendix panel and the text of a figure step run the full width of their
    column: app.css and appendix-flows.css end them at a count of characters. */
 main .lead, main .lead--after, main .af-cap, main .walk-text { max-width: none; }
+/* A line of these texts ends where the next word no longer fits: no word moves down to keep the last line long. */
+main .lead, main .live-cap { text-wrap: wrap; }
